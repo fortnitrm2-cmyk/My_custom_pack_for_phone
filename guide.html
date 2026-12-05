@@ -12,7 +12,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg-main);color:#c9d1d9;font-family:var(--font);line-height:1.6;padding-bottom:50px}
 
 /* Шапка */
-header{position:fixed;top:0;left:0;width:100%;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(13,17,23,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+header{position:fixed;top:0;left:0;width:100%;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(13,17,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .logo-container{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),#00d2ff);border-radius:8px;display:flex;justify-content:center;align-items:center;font-weight:800;color:#fff;font-size:18px}
 .logo-text{font-size:20px;font-weight:700;color:var(--text-w)}
@@ -32,17 +32,16 @@ h1{color:var(--text-w);font-size:36px;margin-bottom:10px}
 .guide-card h2{color:var(--text-w);font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .guide-card p{color:var(--text-sec);font-size:15px;margin-bottom:15px}
 .guide-card b{color:#e3b341}
+.guide-card ul {margin-left: 20px; margin-bottom: 15px; color: var(--text-sec); font-size: 14px;}
+.guide-card li {margin-bottom: 5px;}
 
 /* Блоки с кодом */
 .code-box{background:#050505;border:1px solid var(--border);border-radius:8px;padding:15px;margin-bottom:15px;font-family:monospace;font-size:14px;overflow-x:auto;position:relative}
 .code-line{display:block;margin-bottom:5px;color:#a5d6ff}
 .code-line.comment{color:#6a737d}
-.code-line.highlight{background:rgba(137,87,229,0.2);border-left:3px solid var(--accent);padding-left:10px;display:block;border-radius:4px}
 .code-line span.red{color:#f85149}
 .code-line span.green{color:#3fb950}
 .code-line span.yellow{color:#e3b341}
-.btn-copy{position:absolute;top:10px;right:10px;background:var(--bg-tert);border:1px solid var(--border);color:var(--text-sec);padding:5px 10px;border-radius:4px;cursor:pointer;font-size:12px;transition:0.2s}
-.btn-copy:hover{color:var(--text-w);border-color:var(--accent)}
 
 @media(max-width:768px){
     header{flex-direction:column;gap:15px;padding:15px}
@@ -69,64 +68,116 @@ h1{color:var(--text-w);font-size:36px;margin-bottom:10px}
     <!-- 1. Ключ доступа -->
     <div class="guide-card">
         <h2>🔑 Смена ключа доступа</h2>
-        <p>Чтобы изменить пароль, который видят пользователи при входе, открой файл <b>index.html</b>, прокрути в самый низ (в блок &lt;script&gt;) и найди строку:</p>
-        <div class="code-box">
-            <span class="code-line"><span class="yellow">const</span> correctKey = <span class="green">"custom2026"</span>;</span>
-        </div>
-        <p>Просто замени <b>"custom2026"</b> на свой новый ключ. Например: <b>"my_new_key123"</b>.</p>
+        <p>Открой <b>index.html</b>, найди в блоке &lt;script&gt; строку:</p>
+        <div class="code-box"><span class="code-line"><span class="yellow">const</span> correctKey = <span class="green">"custom2026"</span>;</span></div>
+        <p>Замени <b>"custom2026"</b> на свой ключ.</p>
     </div>
 
-    <!-- 2. Ссылка на скачивание -->
+    <!-- 2. Ссылка на ZIP -->
     <div class="guide-card">
         <h2>🔗 Обновление ссылки на ZIP</h2>
-        <p>Когда выпускаешь новую версию, нужно обновить кнопку на главной. Открой <b>index.html</b>, найди в середине файла строчку:</p>
-        <div class="code-box">
-            <span class="code-line">&lt;a href=<span class="green">"https://github.com/.../My_custom_pack.zip"</span> id=<span class="green">"downloadBtn"</span> class=<span class="green">"btn btn-primary"</span> download&gt;Скачать пакет (ZIP)&lt;/a&gt;</span>
-        </div>
-        <p>Замени старую ссылку (внутри кавычек <b>href</b>) на новую ссылку из раздела Releases.</p>
+        <p>В <b>index.html</b> найди кнопку с id="downloadBtn":</p>
+        <div class="code-box"><span class="code-line">&lt;a href=<span class="green">"https://github.com/..."</span> id=<span class="green">"downloadBtn"</span> class=<span class="green">"btn btn-primary"</span> download&gt;</span></div>
+        <p>Замени ссылку внутри <b>href</b>.</p>
     </div>
 
     <!-- 3. Режим техработ -->
     <div class="guide-card">
-        <h2>🚧 Режим техработ (Глобально)</h2>
-        <p>Если ты хочешь полностью закрыть сайт для всех (чтобы никто не мог даже ввести ключ), открой <b>index.html</b>, в самом низу в блоке &lt;script&gt; найди строку:</p>
-        <div class="code-box">
-            <span class="code-line comment">// Флаг техработ</span>
-            <span class="code-line"><span class="yellow">let</span> isMaintenance = <span class="red">false</span>;</span>
-        </div>
-        <p>Замени слово <b>false</b> на <b>true</b>. Тогда вместо поля ввода ключа сайт будет писать "Технические работы". Чтобы вернуть доступ, поменяй обратно на <b>false</b>.</p>
+        <h2>🚧 Режим техработ</h2>
+        <p>В <b>index.html</b> в блоке &lt;script&gt; найди:</p>
+        <div class="code-box"><span class="code-line"><span class="yellow">let</span> isMaintenance = <span class="red">false</span>;</span></div>
+        <p>Замени <b>false</b> на <b>true</b>, чтобы включить блокировку для всех.</p>
     </div>
 
-    <!-- 4. Цвета -->
+    <!-- 4. Текст экрана блокировки -->
+    <div class="guide-card">
+        <h2>📝 Текст экрана блокировки</h2>
+        <p>В <b>index.html</b> найди:</p>
+        <div class="code-box">
+            <span class="code-line">&lt;h2 id=<span class="green">"lockTitle"</span>&gt;Закрытый доступ&lt;/h2&gt;</span>
+            <span class="code-line">&lt;p id=<span class="green">"lockDesc"</span>&gt;Введите ключ для входа на сайт&lt;/p&gt;</span>
+        </div>
+        <p>Поменяй текст между тегами на свой.</p>
+    </div>
+
+    <!-- 5. Плашка версии -->
+    <div class="guide-card">
+        <h2>🏷️ Плашка версии (Обновление v1.2)</h2>
+        <p>В <b>index.html</b> найди:</p>
+        <div class="code-box"><span class="code-line">&lt;div class=<span class="green">"badge"</span> id=<span class="green">"versionBadge"</span>&gt;&lt;span&gt;&lt;/span&gt; Обновление v1.2 доступно&lt;/div&gt;</span></div>
+        <p>Поменяй текст после &lt;span&gt;&lt;/span&gt;.</p>
+    </div>
+
+    <!-- 6. Промо-баннер -->
+    <div class="guide-card">
+        <h2>📢 Промо-баннер</h2>
+        <p>В <b>index.html</b> найди в самом верху &lt;body&gt;:</p>
+        <div class="code-box"><span class="code-line">&lt;div id=<span class="green">"promoBanner"</span>&gt;...&lt;/div&gt;</span></div>
+        <p>Чтобы он показывался у всех, добавь в его стиль <b>style="display: block;"</b> и поменяй текст внутри &lt;span id="promoText"&gt;.</p>
+    </div>
+
+    <!-- 7. Смена цветов -->
     <div class="guide-card">
         <h2>🎨 Смена цветов сайта</h2>
-        <p>Все цвета хранятся в переменных в самом верху файла <b>index.html</b> (внутри тега &lt;style&gt;). Найди блок <b>:root</b>:</p>
+        <p>В <b>index.html</b> найди блок <b>:root</b> и поменяй HEX-коды:</p>
         <div class="code-box">
             <span class="code-line"><span class="yellow">:root</span> {</span>
-            <span class="code-line">  --accent: <span class="green">#8957e5</span>; <span class="comment">/* Основной цвет кнопок */</span></span>
-            <span class="code-line">  --accent-h: <span class="green">#a371f7</span>; <span class="comment">/* Цвет при наведении */</span></span>
-            <span class="code-line">  --glow: <span class="green">rgba(137,87,229,0.4)</span>; <span class="comment">/* Свечение */</span></span>
+            <span class="code-line">  --accent: <span class="green">#8957e5</span>;</span>
+            <span class="code-line">  --accent-h: <span class="green">#a371f7</span>;</span>
+            <span class="code-line">  --glow: <span class="green">rgba(137,87,229,0.4)</span>;</span>
             <span class="code-line">}</span>
         </div>
-        <p>Меняй HEX-коды (например, на <b>#ff0000</b> для красного). Не забудь поменять цвет свечения в <b>--glow</b>, чтобы он совпадал с основным.</p>
     </div>
 
-    <!-- 5. Тексты -->
+    <!-- =========================================
+         НОВЫЕ ГАЙДЫ
+         ========================================= -->
+
+    <!-- 8. Добавление новой версии -->
+    <div class="guide-card" style="border-color: #3fb950;">
+        <h2>🆕 Как добавить новую версию</h2>
+        <p>Открой файл <b>versions.html</b>. Найди блок самой верхней версии и <b>скопируй</b> его целиком (от `&lt;div class="timeline-item latest"&gt;` до `&lt;/div&gt;`). Вставь его <b>прямо над</b> старым.</p>
+        <p>В новом блоке:</p>
+        <ul>
+            <li>Поменяй цифру версии (например, на 1.3).</li>
+            <li>Поменяй месяц и список изменений.</li>
+            <li>Вставь новую ссылку на ZIP-архив.</li>
+            <li>Оставь класс <b>latest</b> только у новой версии. У старой (v1.2) удали слово `latest` и плашку "Актуальная", чтобы точка не светилась.</li>
+        </ul>
+    </div>
+
+    <!-- 9. Карточки тем -->
     <div class="guide-card">
-        <h2>✏️ Смена заголовков и текстов</h2>
-        <p>Все тексты на главной странице (index.html) можно менять прямо в HTML-коде.</p>
-        <p>Главный заголовок (в самом верху):</p>
+        <h2>🧩 Добавление карточек тем</h2>
+        <p>В <b>index.html</b> найди блок `&lt;div class="grid-layout"&gt;`. Внутри него лежат карточки (`&lt;div class="card"&gt;...&lt;/div&gt;`).</p>
+        <p>Чтобы добавить новую тему, скопируй любую карточку и вставь ее после остальных. Поменяй иконку, заголовок и список внутри `&lt;ul class="card-list"&gt;`.</p>
+    </div>
+
+    <!-- 10. FAQ -->
+    <div class="guide-card">
+        <h2>❓ Редактирование FAQ (Вопросы)</h2>
+        <p>В <b>index.html</b> найди блок `&lt;section class="faq-section"&gt;`. Каждый вопрос выглядит так:</p>
         <div class="code-box">
-            <span class="code-line">&lt;h1 id=<span class="green">"mainTitle"</span>&gt;Твой смартфон.&lt;br&gt;&lt;span class=<span class="green">"gradient-text"</span>&gt;Твои правила.&lt;/span&gt;&lt;/h1&gt;</span>
+            <span class="code-line">&lt;div class="faq-item"&gt;</span>
+            <span class="code-line">  &lt;div class="faq-question"&gt;Твой вопрос? &lt;span class="faq-icon"&gt;+&lt;/span&gt;&lt;/div&gt;</span>
+            <span class="code-line">  &lt;div class="faq-answer"&gt;Твой ответ...&lt;/div&gt;</span>
+            <span class="code-line">&lt;/div&gt;</span>
         </div>
-        <p>Описание под заголовком:</p>
-        <div class="code-box">
-            <span class="code-line">&lt;p class=<span class="green">"hero-desc"</span>&gt;Максимальная кастомизация...&lt;/p&gt;</span>
-        </div>
-        <p>Просто стирай старый текст и пиши свой между тегами <b>&gt; и &lt;</b>.</p>
+        <p>Просто меняй текст вопроса и ответа. Чтобы удалить вопрос — удали весь блок `&lt;div class="faq-item"&gt;...&lt;/div&gt;`.</p>
+    </div>
+
+    <!-- 11. Подвал -->
+    <div class="guide-card">
+        <h2>⚓ Подвал сайта (Footer)</h2>
+        <p>В самом низу <b>index.html</b> найди `&lt;footer&gt;`. Там ты можешь поменять:</p>
+        <ul>
+            <li>Ссылки в `<div class="footer-links">` (например, убрать GitHub или добавить Telegram).</li>
+            <li>Год и текст копирайта: `&copy; 2026 Custom Phone Pack. Сделано с душой.`</li>
+        </ul>
     </div>
 
 </div>
+
 <script>
     if (sessionStorage.getItem('isAdmin') === 'true') {
         document.querySelectorAll('a[href="index.html"]').forEach(link => {
