@@ -232,9 +232,10 @@ h1{font-size:38px}
 <header id="header">
 <a href="#" class="logo-container"><div class="logo-icon">C</div><div class="logo-text">CustomPack</div></a>
 <a href="versions.html" class="btn-mobile">Версии</a>
-<a href="guide.html" class="btn-mobile" style="margin-left: 10px;">Гайд</a>
+<a href="guide.html" id="guideLinkMobile" class="btn-mobile" style="display: none; margin-left: 10px;">Гайд</a>
 <div class="nav-links">
 <a href="versions.html">Версии</a>
+<a href="guide.html" id="guideLink" style="display: none;">Гайд</a>
 <a href="#features">Темы</a>
 <a href="#install">Установка</a>
 <a href="#faq">FAQ</a>
@@ -350,7 +351,11 @@ const adminPass = urlParams.get('admin');
 if (adminPass === 'admin123') {
     document.getElementById('adminBtn').style.display = 'flex';
     document.getElementById('currentKeyDisplay').innerText = correctKey;
+
+        if(document.getElementById('guideLink')) document.getElementById('guideLink').style.display = 'block';
+    if(document.getElementById('guideLinkMobile')) document.getElementById('guideLinkMobile').style.display = 'flex';
 }
+
 
 function toggleAdmin() {
     const overlay = document.getElementById('adminOverlay');
