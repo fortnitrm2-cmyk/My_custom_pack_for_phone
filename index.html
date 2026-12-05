@@ -14,6 +14,10 @@ html{scroll-behavior:smooth}
 body{background:var(--bg-main);color:var(--text-pr);font-family:var(--font);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.lock-scroll{overflow:hidden}
 
+/* Промо-баннер */
+#promoBanner{display:none;background:var(--accent);color:var(--text-w);text-align:center;padding:10px;font-size:14px;font-weight:600;position:relative;z-index:10001}
+#promoBanner button{background:none;border:none;color:var(--text-w);font-size:18px;cursor:pointer;position:absolute;right:15px;top:50%;transform:translateY(-50%)}
+
 /* --- ЭКРАН БЛОКИРОВКИ --- */
 .lock-screen{position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--bg-main);z-index:99999;display:flex;justify-content:center;align-items:center;padding:20px}
 .lock-box{background:var(--bg-sec);border:1px solid var(--border);padding:40px 30px;border-radius:16px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.5);animation:fadeInDown .5s ease}
@@ -28,16 +32,16 @@ body.lock-scroll{overflow:hidden}
 .shake{animation:shake 0.4s ease-in-out}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 
-/* --- НОВАЯ ПАНЕЛЬ АДМИНИСТРАТОРА (ОКНО С БЛЮРОМ) --- */
+/* --- ПАНЕЛЬ АДМИНИСТРАТОРА --- */
 #adminBtn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;background:var(--accent);border-radius:50%;display:none;justify-content:center;align-items:center;font-size:24px;cursor:pointer;z-index:10005;box-shadow:0 4px 20px var(--glow);transition:transform 0.4s ease}
 #adminBtn:hover{transform:scale(1.1) rotate(180deg)}
 #adminBtn.active{animation:spin 3s linear infinite;transform:scale(1.1)}
 @keyframes spin{100%{transform:rotate(360deg)}}
 
 #adminOverlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(13,17,23,0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:10000;display:none;justify-content:center;align-items:center;padding:20px}
-.admin-window{background:var(--bg-sec);border:1px solid var(--accent);border-radius:16px;padding:25px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.9);animation:fadeInUp 0.3s ease;position:relative}
+.admin-window{background:var(--bg-sec);border:1px solid var(--accent);border-radius:16px;padding:25px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.9);animation:fadeInUp 0.3s ease;position:relative}
 
-.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:15px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:15px;position:sticky;top:0;background:var(--bg-sec);z-index:10}
 .admin-header h3{color:var(--text-w);font-size:20px;display:flex;align-items:center;gap:10px}
 .close-admin{background:none;border:none;color:var(--text-sec);font-size:28px;cursor:pointer;transition:var(--trans);line-height:1}
 .close-admin:hover{color:#f85149;transform:scale(1.2)}
@@ -47,7 +51,7 @@ body.lock-scroll{overflow:hidden}
 .admin-btn:hover{background:var(--border);border-color:var(--accent);transform:translateX(5px)}
 .admin-btn.danger{color:#f85149;border-color:rgba(248,81,73,0.3)}
 .admin-btn.danger:hover{background:rgba(248,81,73,0.1);border-color:#f85149}
-.admin-input{width:100%;padding:10px;background:var(--bg-sec);border:1px solid var(--border);border-radius:6px;color:var(--text-w);font-family:var(--font);font-size:14px;margin-bottom:10px;text-align:center;letter-spacing:1px}
+.admin-input{width:100%;padding:10px;background:var(--bg-sec);border:1px solid var(--border);border-radius:6px;color:var(--text-w);font-family:var(--font);font-size:14px;margin-bottom:10px;letter-spacing:1px}
 .admin-input:focus{outline:none;border-color:var(--accent)}
 .admin-info{font-size:11px;color:var(--text-sec);margin-top:5px}
 .admin-info span{color:var(--success);font-weight:bold}
@@ -58,12 +62,10 @@ body.lock-scroll{overflow:hidden}
 .color-dot.green{background:#238636}
 .color-dot.gold{background:#e3b341}
 .color-dot.blue{background:#58a6ff}
-/* -------------------------------------------------- */
 
 ::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-track{background:var(--bg-main)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
-::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 .cursor-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s;box-shadow:0 0 10px var(--glow)}
 .cursor-outline{width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .1s ease-out,width .2s,height .2s;opacity:.5}
 .scroll-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--accent),var(--text-w));z-index:10000;transition:width .1s;box-shadow:0 0 10px var(--glow)}
@@ -160,6 +162,12 @@ h1{font-size:38px}
 </head>
 <body>
 
+<!-- Промо-баннер -->
+<div id="promoBanner">
+    <span id="promoText">🔥 Новое обновление уже доступно!</span>
+    <button onclick="closeBanner()">×</button>
+</div>
+
 <!-- ЭКРАН БЛОКИРОВКИ -->
 <div id="lockScreen" class="lock-screen">
     <div class="lock-box" id="lockBox">
@@ -174,7 +182,7 @@ h1{font-size:38px}
     </div>
 </div>
 
-<!-- ПАНЕЛЬ АДМИНИСТРАТОРА (ОКНО С БЛЮРОМ) -->
+<!-- ПАНЕЛЬ АДМИНИСТРАТОРА -->
 <div id="adminOverlay">
     <div class="admin-window">
         <div class="admin-header">
@@ -192,17 +200,28 @@ h1{font-size:38px}
 
         <div class="admin-section">
             <h4>🚧 Режим техработ</h4>
-            <p class="admin-info" style="margin-bottom:10px;">Отключает ввод ключа и пишет "Техработы".</p>
             <button class="admin-btn" id="maintBtn" onclick="toggleMaintenance()">Включить режим техработ</button>
+        </div>
+
+        <div class="admin-section">
+            <h4>📝 Тексты и Баннеры</h4>
+            <input type="text" id="lockTitleInput" class="admin-input" placeholder="Заголовок блокировки...">
+            <input type="text" id="lockDescInput" class="admin-input" placeholder="Описание блокировки...">
+            <button class="admin-btn" onclick="applyLockText()">Обновить экран блокировки</button>
+            <hr style="border-color:var(--border); margin:10px 0;">
+            <input type="text" id="promoBannerInput" class="admin-input" placeholder="Текст баннера...">
+            <button class="admin-btn" onclick="showBanner()">Показать баннер</button>
+            <button class="admin-btn danger" onclick="closeBanner()">Скрыть баннер</button>
         </div>
 
         <div class="admin-section">
             <h4>⚡ Быстрые правки</h4>
             <input type="text" id="newZipLink" class="admin-input" placeholder="Ссылка на новый ZIP...">
             <button class="admin-btn" onclick="updateDownloadLink()">🔗 Обновить кнопку "Скачать"</button>
-            
             <input type="text" id="newHeroTitle" class="admin-input" style="margin-top:10px;" placeholder="Новый заголовок...">
             <button class="admin-btn" onclick="updateHeroTitle()">✏️ Изменить заголовок</button>
+            <input type="text" id="newVersionBadge" class="admin-input" style="margin-top:10px;" placeholder="Текст плашки версии...">
+            <button class="admin-btn" onclick="updateVersionBadge()">🏷️ Обновить плашку версии</button>
         </div>
 
         <div class="admin-section">
@@ -213,7 +232,7 @@ h1{font-size:38px}
                 <div class="color-dot gold" onclick="changeAccent('#e3b341', '#f0c14b')"></div>
                 <div class="color-dot blue" onclick="changeAccent('#58a6ff', '#79b8ff')"></div>
             </div>
-            <button class="admin-btn" onclick="toggleTheme()">☀️ Переключить светлую/темную тему</button>
+            <button class="admin-btn" onclick="exportSettings()">💾 Экспорт настроек</button>
         </div>
 
         <div class="admin-section">
@@ -244,11 +263,10 @@ h1{font-size:38px}
 </header>
 
 <section class="hero">
-<div class="badge"><span></span> Обновление v1.2 доступно</div>
+<div class="badge" id="versionBadge"><span></span> Обновление v1.2 доступно</div>
 <h1 id="mainTitle">Твой смартфон.<br><span class="gradient-text">Твои правила.</span></h1>
 <p class="hero-desc">Максимальная кастомизация твоего устройства. Уникальные темы, стильные виджеты и приложения в одном премиум-пакете.</p>
 <div class="hero-actions">
-<!-- ID добавлен для быстрой замены -->
 <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/%D0%AC%D0%B0%D1%8C%D0%B0%D1%8C%D0%B0/My_custom_pack_for_phone.zip" id="downloadBtn" class="btn btn-primary" download>Скачать пакет (ZIP)</a>
 <a href="#features" class="btn btn-secondary">Посмотреть содержимое</a>
 </div>
@@ -305,7 +323,7 @@ h1{font-size:38px}
 <footer>
 <div class="footer-content">
 <div class="footer-logo">CustomPack</div>
-<div class="footer-links"><a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone">GitHub</a><a href="versions.html">Версии</a><a href="#features">Темы</a><a href="#install">Установка</a></div>
+<div class="footer-links"><a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone">GitHub</a><a href="versions.html">Версии</a><a href="guide.html" id="guideLinkFooter" style="display: none;">Гайд</a><a href="#features">Темы</a><a href="#install">Установка</a></div>
 </div>
 <div class="copyright">&copy; <span id="year"></span> Custom Phone Pack. Сделано с душой.</div>
 </footer>
@@ -315,7 +333,7 @@ h1{font-size:38px}
 // 1. БЛОКИРОВКА САЙТА И КЛЮЧИ
 // ==========================================
 const correctKey = "custom2026"; 
-let isMaintenance = false; // Флаг техработ
+let isMaintenance = false; 
 
 function checkKey() {
     if (isMaintenance) return;
@@ -343,30 +361,26 @@ document.getElementById('keyInput').addEventListener('keypress', function (e) {
 });
 
 // ==========================================
-// 2. УПРАВЛЕНИЕ АДМИНКОЙ (ОКНО С БЛЮРОМ)
+// 2. УПРАВЛЕНИЕ АДМИНКОЙ
 // ==========================================
 const urlParams = new URLSearchParams(window.location.search);
 const adminPass = urlParams.get('admin');
 
-// Если в ссылке есть пароль, запоминаем админа в памяти браузера
 if (adminPass === 'admin123') {
     sessionStorage.setItem('isAdmin', 'true');
 }
 
-// Проверяем: если ты уже заходил как админ, показываем панель
 if (sessionStorage.getItem('isAdmin') === 'true') {
     document.getElementById('adminBtn').style.display = 'flex';
     document.getElementById('currentKeyDisplay').innerText = correctKey;
-    
     if(document.getElementById('guideLink')) document.getElementById('guideLink').style.display = 'block';
     if(document.getElementById('guideLinkMobile')) document.getElementById('guideLinkMobile').style.display = 'flex';
+    if(document.getElementById('guideLinkFooter')) document.getElementById('guideLinkFooter').style.display = 'block';
 }
-
 
 function toggleAdmin() {
     const overlay = document.getElementById('adminOverlay');
     const btn = document.getElementById('adminBtn');
-    
     if (overlay.style.display === 'flex') {
         overlay.style.display = 'none';
         btn.classList.remove('active');
@@ -391,12 +405,10 @@ function copyKeyToClipboard() {
     const keyInput = document.getElementById('newKeyDisplay');
     if (!keyInput.value) return alert("Сначала сгенерируй ключ!");
     navigator.clipboard.writeText(keyInput.value);
-    alert("Ключ скопирован: " + keyInput.value + "\n\nНе забудь вставить его в код GitHub в переменную correctKey!");
+    alert("Ключ скопирован: " + keyInput.value);
 }
 
-// --- НОВЫЕ ФУНКЦИИ ---
-
-// 1. Техработы
+// --- ФУНКЦИИ ---
 function toggleMaintenance() {
     isMaintenance = !isMaintenance;
     const icon = document.getElementById('lockIcon');
@@ -406,58 +418,66 @@ function toggleMaintenance() {
     const maintBtn = document.getElementById('maintBtn');
 
     if (isMaintenance) {
-        icon.innerText = "🚧";
-        title.innerText = "Технические работы";
-        desc.innerText = "Приносим извинения, сайт временно недоступен.";
-        inputGroup.style.display = 'none';
-        maintBtn.innerText = "Отключить режим техработ";
-        maintBtn.classList.add('danger');
-        // Принудительно вызываем экран
+        icon.innerText = "🚧"; title.innerText = "Технические работы"; desc.innerText = "Приносим извинения, сайт временно недоступен.";
+        inputGroup.style.display = 'none'; maintBtn.innerText = "Отключить режим техработ"; maintBtn.classList.add('danger');
         document.getElementById('lockScreen').style.display = 'flex';
     } else {
-        icon.innerText = "🔒";
-        title.innerText = "Закрытый доступ";
-        desc.innerText = "Введите ключ для входа на сайт";
-        inputGroup.style.display = 'block';
-        maintBtn.innerText = "Включить режим техработ";
-        maintBtn.classList.remove('danger');
-        // Скрываем, если у админа была сессия
-        if (sessionStorage.getItem('siteUnlocked') === 'true') {
-            document.getElementById('lockScreen').style.display = 'none';
-        }
+        icon.innerText = "🔒"; title.innerText = "Закрытый доступ"; desc.innerText = "Введите ключ для входа на сайт";
+        inputGroup.style.display = 'block'; maintBtn.innerText = "Включить режим техработ"; maintBtn.classList.remove('danger');
+        if (sessionStorage.getItem('siteUnlocked') === 'true') document.getElementById('lockScreen').style.display = 'none';
     }
 }
 
-// 2. Быстрая замена ссылки
+// Экран блокировки
+function applyLockText() {
+    const t = document.getElementById('lockTitleInput').value;
+    const d = document.getElementById('lockDescInput').value;
+    if(t) document.getElementById('lockTitle').innerText = t;
+    if(d) document.getElementById('lockDesc').innerText = d;
+    alert("Текст экрана блокировки обновлен!");
+}
+
+// Баннер
+function showBanner() {
+    const t = document.getElementById('promoBannerInput').value;
+    if(!t) return alert("Введи текст баннера!");
+    document.getElementById('promoText').innerText = t;
+    document.getElementById('promoBanner').style.display = 'block';
+    document.body.style.paddingTop = '40px'; // Сдвигаем контент вниз
+}
+function closeBanner() {
+    document.getElementById('promoBanner').style.display = 'none';
+    document.body.style.paddingTop = '0';
+}
+
+// Быстрые правки
 function updateDownloadLink() {
-    const newLink = document.getElementById('newZipLink').value;
-    if (!newLink) return alert("Вставь ссылку!");
-    document.getElementById('downloadBtn').href = newLink;
-    alert("Кнопка 'Скачать' обновлена на новую ссылку! (Только локально, для проверки)");
+    const l = document.getElementById('newZipLink').value;
+    if(!l) return alert("Вставь ссылку!");
+    document.getElementById('downloadBtn').href = l;
+    alert("Ссылка на скачивание обновлена (локально)!");
 }
-
-// 3. Смена заголовка
 function updateHeroTitle() {
-    const newTitle = document.getElementById('newHeroTitle').value;
-    if (!newTitle) return alert("Введи новый текст!");
-    // Сохраняем часть с градиентом
-    document.getElementById('mainTitle').innerHTML = newTitle + '<br><span class="gradient-text">Твои правила.</span>';
-    alert("Заголовок изменен!");
+    const t = document.getElementById('newHeroTitle').value;
+    if(!t) return alert("Введи заголовок!");
+    document.getElementById('mainTitle').innerHTML = t + '<br><span class="gradient-text">Твои правила.</span>';
+    alert("Заголовок обновлен!");
+}
+function updateVersionBadge() {
+    const t = document.getElementById('newVersionBadge').value;
+    if(!t) return alert("Введи текст плашки!");
+    document.getElementById('versionBadge').innerHTML = '<span></span> ' + t;
+    alert("Плашка версии обновлена!");
 }
 
-// 4. Смена темы
-function toggleTheme() {
-    if (document.body.style.backgroundColor === 'rgb(255, 255, 255)') {
-        // Возврат к темной
-        document.body.style.backgroundColor = '#0d1117';
-        document.body.style.color = '#c9d1d9';
-        document.getElementById('mainTitle').style.color = '#ffffff';
-    } else {
-        // Светлая тема
-        document.body.style.backgroundColor = '#ffffff';
-        document.body.style.color = '#0d1117';
-        document.getElementById('mainTitle').style.color = '#0d1117';
-    }
+function changeAccent(main, hover) {
+    document.documentElement.style.setProperty('--accent', main);
+    document.documentElement.style.setProperty('--accent-h', hover);
+    document.documentElement.style.setProperty('--glow', main + '66'); 
+}
+
+function exportSettings() {
+    alert("Чтобы сохранить изменения навсегда:\n1. Зайди в код index.html на GitHub.\n2. Найди нужные переменные (текст, ссылки, цвета) и замени их вручную.\n3. Нажми Commit changes.");
 }
 
 function copyAdminLink() {
@@ -465,20 +485,13 @@ function copyAdminLink() {
     navigator.clipboard.writeText(link);
     alert("Ссылка на админку скопирована:\n" + link);
 }
-
 function lockSiteForMe() {
     sessionStorage.removeItem('siteUnlocked');
     window.location.reload();
 }
 
-function changeAccent(mainColor, hoverColor) {
-    document.documentElement.style.setProperty('--accent', mainColor);
-    document.documentElement.style.setProperty('--accent-h', hoverColor);
-    document.documentElement.style.setProperty('--glow', mainColor + '66'); 
-}
-
 // ==========================================
-// 3. ОБЫЧНЫЕ АНИМАЦИИ САЙТА
+// 3. ОБЫЧНЫЕ АНИМАЦИИ
 // ==========================================
 document.addEventListener('DOMContentLoaded',()=>{
 document.getElementById('year').textContent=new Date().getFullYear();
