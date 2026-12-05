@@ -3,251 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom Phone Pack | Geode Style</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Custom Phone Pack | Premium Mods</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
         :root {
-            --bg: #0d1117;
-            --card-bg: #161b22;
-            --border: #30363d;
-            --accent: #8957e5; /* Фиолетовый акцент как у Geode */
-            --accent-hover: #a371f7;
-            --text-main: #c9d1d9;
+            --bg-color: #050508;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --primary: #8957e5;
+            --secondary: #00d2ff;
+            --text: #ffffff;
             --text-muted: #8b949e;
-            --font: 'Poppins', sans-serif;
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            font-family: var(--font);
+            background-color: var(--bg-color);
+            color: var(--text);
+            overflow-x: hidden;
             line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
         }
 
-        /* Навигация как на Geode */
-        .nav {
-            width: 100%;
-            max-width: 900px;
+        /* --- ФОНОВОЕ СВЕЧЕНИЕ --- */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(137, 87, 229, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            transition: transform 0.1s ease-out;
+        }
+
+        .glow-2 {
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, transparent 70%);
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            right: 0;
+        }
+
+        /* --- НАВИГАЦИЯ --- */
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 0;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 40px;
+            padding: 20px 5%;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
-        .nav-logo {
-            font-weight: 800;
+        .logo {
+            font-weight: 700;
             font-size: 20px;
-            color: #fff;
-            letter-spacing: -0.5px;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            margin-left: 20px;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-        }
-
-        /* Основной контейнер */
-        .container {
-            max-width: 800px;
-            width: 100%;
-        }
-
-        /* Блок с уведомлением (фиолетовый, как на Geode) */
-        .notice {
-            background: rgba(137, 87, 229, 0.1);
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-            padding: 15px 20px;
-            margin-bottom: 40px;
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
+        .hero {
+            min-height: 90vh;
             display: flex;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            gap: 15px;
-            font-size: 14px;
+            text-align: center;
+            padding: 20px;
         }
 
-        .notice-icon {
-            font-size: 24px;
-        }
-
-        /* Заголовки */
         h1 {
-            font-size: 48px;
-            font-weight: 800;
+            font-size: clamp(40px, 8vw, 70px);
+            font-weight: 700;
             line-height: 1.1;
             margin-bottom: 20px;
-            letter-spacing: -1px;
-            color: #fff;
+            background: linear-gradient(120deg, #fff 20%, #8957e5 50%, #00d2ff 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
         }
 
-        .subtitle {
-            font-size: 18px;
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero p {
             color: var(--text-muted);
-            margin-bottom: 40px;
+            font-size: 18px;
             max-width: 600px;
+            margin-bottom: 40px;
         }
 
-        /* Кнопки */
-        .buttons {
+        /* --- 3D КАРТОЧКА --- */
+        .tilt-container {
+            perspective: 1000px;
+            margin-bottom: 50px;
+        }
+
+        .tilt-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
             display: flex;
-            gap: 15px;
-            margin-bottom: 60px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
         }
 
-        .btn {
-            padding: 12px 24px;
-            border-radius: 6px;
+        .tilt-card h2 {
+            font-size: 24px;
             font-weight: 600;
-            font-size: 15px;
+        }
+
+        /* --- КНОПКА СКАЧИВАНИЯ --- */
+        .btn-download {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), #e100ff);
+            color: white;
             text-decoration: none;
-            transition: all 0.2s;
-            cursor: pointer;
-            border: 1px solid transparent;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(137, 87, 229, 0.4);
+            transform: translateZ(30px);
         }
 
-        .btn-primary {
-            background-color: var(--accent);
-            color: #fff;
+        .btn-download:hover {
+            box-shadow: 0 0 40px rgba(137, 87, 229, 0.8);
+            transform: translateZ(40px) scale(1.05);
         }
 
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
+        .btn-download::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: btn-shine 3s infinite;
         }
 
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--text-main);
-            border-color: var(--border);
+        @keyframes btn-shine {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
         }
 
-        .btn-secondary:hover {
-            background-color: var(--card-bg);
-            border-color: var(--text-muted);
+        /* --- СЕКЦИЯ С КАРТОЧКАМИ --- */
+        .features {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        /* Сетка карточек */
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
-            margin-bottom: 60px;
         }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 25px;
-            transition: transform 0.2s, border-color 0.2s;
+        .feature-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 16px;
+            transition: 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .card h3 {
-            font-size: 18px;
+        .feature-card:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-card h3 {
             margin-bottom: 10px;
-            color: #fff;
+            font-size: 20px;
         }
 
-        .card p {
-            font-size: 14px;
+        .feature-card p {
             color: var(--text-muted);
+            font-size: 15px;
         }
 
-        /* Подвал */
-        .footer {
-            margin-top: auto;
-            padding-top: 40px;
-            border-top: 1px solid var(--border);
-            width: 100%;
-            max-width: 900px;
+        /* --- ПОДВАЛ --- */
+        footer {
             text-align: center;
-            font-size: 13px;
+            padding: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
             color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 32px; }
-            .subtitle { font-size: 16px; }
-            .buttons { flex-direction: column; }
-            .btn { text-align: center; }
+            font-size: 14px;
+            margin-top: 50px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Навигация -->
-    <nav class="nav">
-        <div class="nav-logo">CustomPack</div>
-        <div class="nav-links">
-            <a href="#">Главная</a>
-            <a href="#">GitHub</a>
-        </div>
+    <!-- Фоновые свечения -->
+    <div class="bg-glow" id="glow1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <nav>
+        <div class="logo">CUSTOM.PACK</div>
+        <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" style="color: white; text-decoration: none; font-size: 14px;">GitHub ↗</a>
     </nav>
 
-    <div class="container">
-        <!-- Уведомление в стиле Geode -->
-        <div class="notice">
-            <span class="notice-icon">✨</span>
-            <div>Пакет обновлён! Добавлены новые темы и виджеты для максимальной кастомизации.</div>
-        </div>
-
+    <section class="hero">
         <h1>Твой смартфон.<br>Твои правила.</h1>
-        <p class="subtitle">Полный пакет ресурсов для кастомизации: темы, виджеты и приложения в одном месте. Всё, что нужно для уникального интерфейса.</p>
+        <p>Премиум-пакет для кастомизации. Темы, виджеты и приложения, которые выделят твой телефон из толпы.</p>
 
-        <!-- Кнопки -->
-        <div class="buttons">
-            <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/%D0%AC%D0%B0%D1%8C%D0%B0%D1%8C%D0%B0/My_custom_pack_for_phone.zip" class="btn btn-primary" download>Скачать пакет</a>
-            <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" class="btn btn-secondary" target="_blank">Посмотреть на GitHub</a>
+        <!-- 3D Карточка с кнопкой -->
+        <div class="tilt-container">
+            <div class="tilt-card" id="tiltCard">
+                <h2>📦 Custom Pack v1.0</h2>
+                <p style="color: var(--text-muted); font-size: 14px;">ZIP • 7 тем • Виджеты</p>
+                <!-- Твоя рабочая ссылка -->
+                <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/%D0%AC%D0%B0%D1%8C%D0%B0%D1%8C%D0%B0/My_custom_pack_for_phone.zip" class="btn-download" download>Скачать сейчас</a>
+            </div>
         </div>
+    </section>
 
-        <!-- Сетка с содержимым -->
+    <section class="features">
+        <h2 class="section-title">Что внутри пакета?</h2>
         <div class="grid">
-            <div class="card">
-                <h3>🎨 Темы</h3>
-                <p>Black, Black-white, Blue, Red, Jujutsu Kaisen и «Детектив уже мертв 2».</p>
+            <div class="feature-card">
+                <span class="feature-icon">🎨</span>
+                <h3>Уникальные темы</h3>
+                <p>Классические Black, Blue, Red, а также стильные Jujutsu Kaisen и "Детектив уже мертв 2".</p>
             </div>
-            <div class="card">
-                <h3>🧩 Виджеты</h3>
-                <p>Приложение для виджетов и стильный виджет с большими часами.</p>
+            <div class="feature-card">
+                <span class="feature-icon">⏰</span>
+                <h3>Виджеты</h3>
+                <p>Включает приложение для виджетов и стильный виджет с большими часами для рабочего стола.</p>
             </div>
-            <div class="card">
-                <h3>📱 Приложения</h3>
-                <p>Всё необходимое для установки и управления кастомизацией.</p>
+            <div class="feature-card">
+                <span class="feature-icon">⚙️</span>
+                <h3>Простая установка</h3>
+                <p>Просто скачай архив, распакуй и применяй темы через стандартные настройки твоего лаунчера.</p>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Подвал -->
-    <div class="footer">
-        Custom Phone Pack • Сделано с душой • 2026
-    </div>
+    <footer>
+        <p>© 2026 Custom Phone Pack. Сделано с душой.</p>
+    </footer>
 
+    <!-- СКРИПТЫ ДЛЯ АНИМАЦИЙ -->
+    <script>
+        // 1. Эффект 3D наклона для карточки
+        const card = document.getElementById('tiltCard');
+        
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            
+            // Наклоняем карточку
+            if(card) {
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            }
+
+            // Двигаем фоновое свечение за мышкой
+            const glow1 = document.getElementById('glow1');
+            if(glow1) {
+                glow1.style.transform = `translate(${e.pageX - 300}px, ${e.pageY - 300}px)`;
+            }
+        });
+
+        // Возвращаем карточку в исходное положение, когда мышка уходит
+        document.addEventListener('mouseleave', () => {
+            if(card) card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // 2. Анимация появления карточек при прокрутке (Scroll Reveal)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Добавляем задержку для красивого эффекта каскада
+                    const delay = entry.target.getAttribute('data-delay') || 0;
+                    entry.target.style.transitionDelay = `${delay}ms`;
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach((el, index) => {
+            el.setAttribute('data-delay', index * 150); // 0ms, 150ms, 300ms
+            observer.observe(el);
+        });
+    </script>
 </body>
 </html>
