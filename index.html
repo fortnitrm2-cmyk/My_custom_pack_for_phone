@@ -699,25 +699,13 @@
            9. АНИМАЦИИ (KEYFRAMES)
            ========================================= */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes pulse {
@@ -736,52 +724,17 @@
            10. АДАПТИВНОСТЬ (MOBILE)
            ========================================= */
         @media (max-width: 768px) {
-            header {
-                padding: 15px 5%;
-            }
-            
-            .nav-links {
-                display: none; /* Скрываем меню на телефоне */
-            }
-            
-            h1 {
-                font-size: 38px;
-            }
-            
-            .hero-desc {
-                font-size: 16px;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .stat-item {
-                padding: 20px;
-            }
-
-            .step {
-                gap: 15px;
-            }
-
-            .step:not(:last-child)::after {
-                left: 19px;
-            }
-
-            .step-number {
-                width: 40px;
-                height: 40px;
-                font-size: 16px;
-            }
-
-            .cursor-dot, .cursor-outline {
-                display: none; /* Отключаем кастомный курсор на тач-экранах */
-            }
+            header { padding: 15px 5%; }
+            .nav-links { display: none; }
+            h1 { font-size: 38px; }
+            .hero-desc { font-size: 16px; }
+            .hero-actions { flex-direction: column; width: 100%; }
+            .btn { width: 100%; }
+            .stat-item { padding: 20px; }
+            .step { gap: 15px; }
+            .step:not(:last-child)::after { left: 19px; }
+            .step-number { width: 40px; height: 40px; font-size: 16px; }
+            .cursor-dot, .cursor-outline { display: none; }
         }
     </style>
 </head>
@@ -799,6 +752,7 @@
             <div class="logo-text">CustomPack</div>
         </a>
         <div class="nav-links">
+            <a href="versions.html">Версии</a> <!-- ВОТ ОНА, ТВОЯ ССЫЛКА -->
             <a href="#features">Темы</a>
             <a href="#install">Установка</a>
             <a href="#faq">FAQ</a>
@@ -973,6 +927,7 @@
             <div class="footer-logo">CustomPack</div>
             <div class="footer-links">
                 <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone">GitHub</a>
+                <a href="versions.html">Версии</a>
                 <a href="#features">Темы</a>
                 <a href="#install">Установка</a>
             </div>
@@ -988,31 +943,25 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             
-            // 1. Установка текущего года в подвале
             document.getElementById('year').textContent = new Date().getFullYear();
 
-            // 2. Логика кастомного курсора
             const cursorDot = document.getElementById('cursorDot');
             const cursorOutline = document.getElementById('cursorOutline');
             
-            // Проверка, что это не тач-устройство
             if (window.matchMedia("(pointer: fine)").matches) {
                 window.addEventListener('mousemove', (e) => {
                     const posX = e.clientX;
                     const posY = e.clientY;
                     
-                    // Точка двигается мгновенно
                     cursorDot.style.left = `${posX}px`;
                     cursorDot.style.top = `${posY}px`;
                     
-                    // Обводка двигается с задержкой (плавно)
                     cursorOutline.animate({
                         left: `${posX}px`,
                         top: `${posY}px`
                     }, { duration: 500, fill: "forwards" });
                 });
 
-                // Эффект при наведении на кликабельные элементы
                 const links = document.querySelectorAll('a, button, .faq-question');
                 links.forEach(link => {
                     link.addEventListener('mouseenter', () => {
@@ -1034,7 +983,6 @@
                 });
             }
 
-            // 3. Прогресс-бар при скролле и изменение шапки
             const scrollProgress = document.getElementById('scrollProgress');
             const header = document.getElementById('header');
 
@@ -1052,19 +1000,14 @@
                 }
             });
 
-            // 4. Анимация появления элементов (Intersection Observer)
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            };
+            const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
 
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); // Отключаем после появления
+                        observer.unobserve(entry.target); 
                         
-                        // Если это счетчик, запускаем анимацию цифр
                         if (entry.target.classList.contains('stats-container')) {
                             startCounters();
                         }
@@ -1072,19 +1015,17 @@
                 });
             }, observerOptions);
 
-            // Наблюдаем за карточками и шагами
             document.querySelectorAll('.card, .step, .stats-container').forEach(el => {
                 observer.observe(el);
             });
 
-            // 5. Логика анимированных счетчиков
             let countersStarted = false;
             function startCounters() {
                 if (countersStarted) return;
                 countersStarted = true;
                 
                 const counters = document.querySelectorAll('.counter');
-                const speed = 200; // Чем меньше, тем быстрее
+                const speed = 200; 
 
                 counters.forEach(counter => {
                     const updateCount = () => {
@@ -1097,7 +1038,6 @@
                             setTimeout(updateCount, 20);
                         } else {
                             counter.innerText = target;
-                            // Добавляем плюс к числам (кроме 100%)
                             if(target !== 100) counter.innerText += "+";
                         }
                     };
@@ -1105,26 +1045,19 @@
                 });
             }
 
-            // 6. Логика FAQ (Аккордеон)
             const faqItems = document.querySelectorAll('.faq-item');
-
             faqItems.forEach(item => {
                 const question = item.querySelector('.faq-question');
-                
                 question.addEventListener('click', () => {
-                    // Закрываем все остальные
                     faqItems.forEach(otherItem => {
                         if (otherItem !== item) {
                             otherItem.classList.remove('active');
                         }
                     });
-                    
-                    // Переключаем текущий
                     item.classList.toggle('active');
                 });
             });
 
-            // 7. Плавный скролл для якорных ссылок
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
@@ -1145,7 +1078,6 @@
                 });
             });
 
-            // 8. 3D Эффект наклона карточек при наведении мыши (Параллакс)
             const cards = document.querySelectorAll('.card');
             if (window.matchMedia("(pointer: fine)").matches) {
                 cards.forEach(card => {
@@ -1153,11 +1085,9 @@
                         const rect = card.getBoundingClientRect();
                         const x = e.clientX - rect.left;
                         const y = e.clientY - rect.top;
-                        
                         const centerX = rect.width / 2;
                         const centerY = rect.height / 2;
-                        
-                        const rotateX = ((y - centerY) / centerY) * -5; // Максимум 5 градусов
+                        const rotateX = ((y - centerY) / centerY) * -5;
                         const rotateY = ((x - centerX) / centerX) * 5;
                         
                         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
@@ -1171,4 +1101,4 @@
         });
     </script>
 </body>
-        </html>
+    </html>
