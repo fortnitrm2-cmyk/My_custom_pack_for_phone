@@ -12,6 +12,22 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg-main);color:var(--text-pr);font-family:var(--font);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* --- ЭКРАН БЛОКИРОВКИ --- */
+.lock-screen{position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--bg-main);z-index:99999;display:flex;justify-content:center;align-items:center;padding:20px}
+.lock-box{background:var(--bg-sec);border:1px solid var(--border);padding:40px 30px;border-radius:16px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.5);animation:fadeInDown .5s ease}
+.lock-icon{font-size:40px;margin-bottom:15px}
+.lock-box h2{font-size:24px;color:var(--text-w);margin-bottom:10px}
+.lock-box p{color:var(--text-sec);font-size:14px;margin-bottom:25px}
+.lock-input{width:100%;padding:14px;background:var(--bg-main);border:1px solid var(--border);border-radius:8px;color:var(--text-w);font-family:var(--font);font-size:16px;outline:none;transition:var(--trans);margin-bottom:15px;text-align:center;letter-spacing:2px}
+.lock-input:focus{border-color:var(--accent);box-shadow:0 0 10px var(--glow)}
+.lock-btn{width:100%;padding:14px;background:var(--accent);color:var(--text-w);border:none;border-radius:8px;font-family:var(--font);font-size:16px;font-weight:600;cursor:pointer;transition:var(--trans);box-shadow:0 4px 20px var(--glow)}
+.lock-btn:hover{background:var(--accent-h);transform:translateY(-2px)}
+.error-msg{color:#f85149;font-size:13px;margin-top:15px;display:none;font-weight:600}
+.shake{animation:shake 0.4s ease-in-out}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* ------------------------- */
+
 ::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-track{background:var(--bg-main)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
@@ -110,6 +126,19 @@ h1{font-size:38px}
 </style>
 </head>
 <body>
+
+<!-- ЭКРАН БЛОКИРОВКИ -->
+<div id="lockScreen" class="lock-screen">
+    <div class="lock-box" id="lockBox">
+        <div class="lock-icon">🔒</div>
+        <h2>Закрытый доступ</h2>
+        <p>Введите ключ для входа на сайт</p>
+        <input type="password" id="keyInput" class="lock-input" placeholder="Ваш ключ...">
+        <button class="lock-btn" onclick="checkKey()">Войти</button>
+        <p id="errorMsg" class="error-msg">Неверный ключ! Попробуйте еще раз.</p>
+    </div>
+</div>
+
 <div class="scroll-progress" id="scrollProgress"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-outline" id="cursorOutline"></div>
@@ -122,7 +151,7 @@ h1{font-size:38px}
 <a href="#features">Темы</a>
 <a href="#install">Установка</a>
 <a href="#faq">FAQ</a>
-<a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/Ogos/kastom.for.phone.1.2.zip" class="btn-github" target="_blank"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a>
+<a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" class="btn-github" target="_blank"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a>
 </div>
 </header>
 
@@ -131,7 +160,8 @@ h1{font-size:38px}
 <h1>Твой смартфон.<br><span class="gradient-text">Твои правила.</span></h1>
 <p class="hero-desc">Максимальная кастомизация твоего устройства. Уникальные темы, стильные виджеты и приложения в одном премиум-пакете.</p>
 <div class="hero-actions">
-<a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/Ogos/kastom.for.phone.1.2.zip" class="btn btn-primary" download>Скачать пакет (ZIP)</a>
+<!-- СЮДА ВСТАВЬ ССЫЛКУ НА НОВЫЙ АРХИВ 1.2 -->
+<a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/%D0%AC%D0%B0%D1%8C%D0%B0%D1%8C%D0%B0/My_custom_pack_for_phone.zip" class="btn btn-primary" download>Скачать пакет (ZIP)</a>
 <a href="#features" class="btn btn-secondary">Посмотреть содержимое</a>
 </div>
 <div class="stats-container">
@@ -146,15 +176,13 @@ h1{font-size:38px}
 <div class="grid-layout">
 <div class="card">
 <div class="card-icon">🎨</div>
-<p>6 темы с обычными цветами</p>
-<p>1 тема тематическая</p>
-<p>поделено по папкам "dezgan","авторские". да обычные цвета были взяты у "dezgan/kastom"</p>
+<h3>4 темы с обычными цветами</h3>
 <p>Строгие и минималистичные решения. В комплекте: виджеты и обои. В будущем обновляется.</p>
 <ul class="card-list"><li>Black (AMOLED)</li><li>Black-White</li><li>Blue (Neon)</li><li>Red (Crimson)</li></ul>
 </div>
 <div class="card">
 <div class="card-icon">⚔️</div>
-<h3>2 аниме папки с стилями</h3>
+<h3>2 аниме-стиля</h3>
 <p>Для тех, кто хочет выделиться. В комплекте: виджеты, обои и <span class="highlight">эксклюзивные баннеры</span>. В будущем обновляется.</p>
 <ul class="card-list"><li>Jujutsu Kaisen (JJK)</li><li>Детектив уже мертв 2</li></ul>
 </div>
@@ -195,12 +223,46 @@ h1{font-size:38px}
 </footer>
 
 <script>
+// --- ЛОГИКА РАБОТЫ КЛЮЧА ---
+// Ключ по умолчанию: custom2026 (можешь поменять его ниже)
+function checkKey() {
+    const correctKey = "custom2026"; 
+    const inputKey = document.getElementById('keyInput').value;
+    const lockScreen = document.getElementById('lockScreen');
+    const lockBox = document.getElementById('lockBox');
+    const errorMsg = document.getElementById('errorMsg');
+
+    if (inputKey === correctKey) {
+        // Если ключ верный, скрываем экран и сохраняем в сессию
+        lockScreen.style.display = 'none';
+        sessionStorage.setItem('siteUnlocked', 'true');
+    } else {
+        // Если неверный - показываем ошибку и трясем коробку
+        errorMsg.style.display = 'block';
+        lockBox.classList.add('shake');
+        setTimeout(() => { lockBox.classList.remove('shake'); }, 400);
+    }
+}
+
+// Проверка: если ключ уже вводили в этой сессии, не показываем экран
+if (sessionStorage.getItem('siteUnlocked') === 'true') {
+    document.getElementById('lockScreen').style.display = 'none';
+}
+
+// Нажатие на Enter
+document.getElementById('keyInput').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+        checkKey();
+    }
+});
+// ---------------------------
+
 document.addEventListener('DOMContentLoaded',()=>{
 document.getElementById('year').textContent=new Date().getFullYear();
 const dot=document.getElementById('cursorDot'),outline=document.getElementById('cursorOutline');
 if(window.matchMedia("(pointer: fine)").matches){
 window.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';outline.animate({left:e.clientX+'px',top:e.clientY+'px'},{duration:500,fill:"forwards"})});
-document.querySelectorAll('a,button,.faq-question').forEach(l=>{
+document.querySelectorAll('a,button,.faq-question,.lock-btn').forEach(l=>{
 l.addEventListener('mouseenter',()=>{dot.style.width='12px';dot.style.height='12px';outline.style.width='60px';outline.style.height='60px';outline.style.borderColor='var(--accent-h)';outline.style.backgroundColor='rgba(137,87,229,.1)'});
 l.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';outline.style.width='40px';outline.style.height='40px';outline.style.borderColor='var(--accent)';outline.style.backgroundColor='transparent'});
 });
