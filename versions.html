@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История версий | CustomPack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --border-color: #30363d;
+            --border-hover: #8b949e;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --text-white: #ffffff;
+            --accent-purple: #8957e5;
+            --accent-purple-hover: #a371f7;
+            --accent-glow: rgba(137, 87, 229, 0.4);
+            --success: #238636;
+            --font-main: 'Poppins', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-purple); }
+
+        /* Шапка */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-icon {
+            width: 32px; height: 32px; background: linear-gradient(135deg, var(--accent-purple), #00d2ff);
+            border-radius: 8px; display: flex; justify-content: center; align-items: center;
+            font-weight: 800; color: #fff; font-size: 18px;
+        }
+        .logo-text { font-size: 20px; font-weight: 700; color: var(--text-white); }
+        
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-white); }
+        .nav-links a.active { border-bottom: 2px solid var(--accent-purple); padding-bottom: 5px; }
+
+        /* Основной контент */
+        .page-header { padding: 140px 20px 60px; text-align: center; position: relative; }
+        .page-header::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 600px; height: 400px; background: radial-gradient(circle, rgba(137, 87, 229, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        h1 { font-size: 48px; font-weight: 800; color: var(--text-white); margin-bottom: 15px; letter-spacing: -1px; }
+        .page-header p { color: var(--text-secondary); font-size: 18px; }
+
+        /* Таймлайн версий */
+        .timeline-section { max-width: 800px; margin: 0 auto; padding: 40px 20px 100px; }
+        
+        .timeline {
+            position: relative;
+            border-left: 2px solid var(--border-color);
+            margin-left: 20px;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        /* Точка на таймлайне */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -41px; /* Выравнивание по линии */
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--bg-main);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        /* Активная (последняя) версия */
+        .timeline-item.latest::before {
+            border-color: var(--accent-purple);
+            background: var(--accent-purple);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .version-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .version-card:hover {
+            border-color: var(--border-hover);
+            transform: translateX(5px);
+        }
+
+        .version-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .version-title { font-size: 24px; font-weight: 700; color: var(--text-white); display: flex; align-items: center; gap: 10px; }
+        
+        .badge-latest {
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            border: 1px solid rgba(35, 134, 54, 0.3);
+            font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 600;
+        }
+
+        .version-date { color: var(--text-secondary); font-size: 14px; font-weight: 500; }
+
+        .changelog { margin: 20px 0; }
+        .changelog-title { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 10px; font-weight: 600; }
+        .changelog ul { list-style: none; padding-left: 0; }
+        .changelog li { margin-bottom: 8px; font-size: 15px; display: flex; gap: 10px; }
+        .changelog li::before { content: '•'; color: var(--accent-purple); font-weight: bold; }
+
+        .btn-download-small {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--bg-tertiary); color: var(--text-white);
+            text-decoration: none; padding: 10px 20px; border-radius: 8px;
+            font-size: 14px; font-weight: 600; border: 1px solid var(--border-color);
+            transition: 0.2s; margin-top: 10px;
+        }
+        .btn-download-small:hover { background: var(--border-color); border-color: var(--accent-purple); }
+
+        /* Подвал */
+        footer { border-top: 1px solid var(--border-color); padding: 40px 20px; text-align: center; color: var(--text-secondary); font-size: 14px; }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            .nav-links { display: none; } /* Скрываем меню на мобилках для простоты */
+            h1 { font-size: 36px; }
+            .timeline { margin-left: 10px; padding-left: 20px; }
+            .timeline-item::before { left: -31px; }
+            .version-card { padding: 20px; }
+            .version-title { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <div class="logo-icon">C</div>
+            <div class="logo-text">CustomPack</div>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="versions.html" class="active">Версии</a>
+            <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" target="_blank">GitHub</a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>История версий</h1>
+        <p>Все обновления, исправления и новые темы твоего пака.</p>
+    </section>
+
+    <section class="timeline-section">
+        <div class="timeline">
+            
+            <!-- ВЕРСИЯ 1.0 (Самая первая) -->
+            <div class="timeline-item latest">
+                <div class="version-card">
+                    <div class="version-header">
+                        <div class="version-title">
+                            v1.0.0 
+                            <span class="badge-latest">Актуальная</span>
+                        </div>
+                        <div class="version-date">Декабрь 2026</div>
+                    </div>
+                    
+                    <div class="changelog">
+                        <div class="changelog-title">Что нового:</div>
+                        <ul>
+                            <li>Первый официальный релиз пака.</li>
+                            <li>Добавлены 4 классические темы (Black, B-W, Blue, Red).</li>
+                            <li>Добавлены 2 темы в стиле аниме (JJK, Детектив 2).</li>
+                            <li>Включено приложение для виджетов и виджет с часами.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ссылка на скачивание этой версии -->
+                    <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/%D0%AC%D0%B0%D1%8C%D0%B0%D1%8C%D0%B0/My_custom_pack_for_phone.zip" class="btn-download-small">
+                        ⬇ Скачать ZIP
+                    </a>
+                </div>
+            </div>
+
+            <!-- Пример будущей версии (можешь удалить или оставить как шаблон) -->
+            <!-- 
+            <div class="timeline-item">
+                <div class="version-card">
+                    <div class="version-header">
+                        <div class="version-title">v0.9 Beta</div>
+                        <div class="version-date">Ноябрь 2026</div>
+                    </div>
+                    <div class="changelog">
+                        <div class="changelog-title">Изменения:</div>
+                        <ul>
+                            <li>Тестовый запуск тем.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            -->
+
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Custom Phone Pack. Сделано с душой.
+    </footer>
+
+</body>
+              </html>
