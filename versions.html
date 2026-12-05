@@ -157,8 +157,9 @@
 
         /* Адаптивность */
         @media (max-width: 768px) {
-            header { padding: 15px 5%; }
-            .nav-links { display: none; } /* Скрываем меню на мобилках для простоты */
+            header { flex-direction: column; gap: 15px; padding: 15px 5%; }
+            .nav-links { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; font-size: 14px; } /* Теперь меню видно на телефоне! */
+            .page-header { padding-top: 170px; }
             h1 { font-size: 36px; }
             .timeline { margin-left: 10px; padding-left: 20px; }
             .timeline-item::before { left: -31px; }
@@ -177,6 +178,7 @@
         <div class="nav-links">
             <a href="index.html">Главная</a>
             <a href="versions.html" class="active">Версии</a>
+            <a href="guide.html" id="guideLink" style="display: none;">Гайд</a> <!-- Кнопка Гайда -->
             <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" target="_blank">GitHub</a>
         </div>
     </header>
@@ -215,7 +217,7 @@
             <div class="version-title">
                 v1.1.0 
             </div>
-            <div class="version-date">декабрь 2026l</div>
+            <div class="version-date">декабрь 2026</div>
         </div>
         <div class="changelog">
             <div class="changelog-title">Что нового:</div>
@@ -230,7 +232,7 @@
     </div>
 </div>
             <!-- ВЕРСИЯ 1.0 (Самая первая) -->
-            <div class="timelinelatest">
+            <div class="timeline-item"> <!-- Исправлено с timelinelatest на timeline-item -->
                 <div class="version-card">
                     <div class="version-header">
                         <div class="version-title">
@@ -281,12 +283,15 @@
         &copy; 2026 Custom Phone Pack. Сделано с душой.
     </footer>
 <script>
-    // Если ты админ, то ссылка "Главная" вернет тебя в админку
+    // Если ты админ, то ссылка "Главная" вернет тебя в админку и покажет кнопку Гайда
     if (sessionStorage.getItem('isAdmin') === 'true') {
+        const guideLink = document.getElementById('guideLink');
+        if (guideLink) guideLink.style.display = 'block';
+
         document.querySelectorAll('a[href="index.html"]').forEach(link => {
             link.href = 'index.html?admin=admin123';
         });
     }
 </script>
 </body>
-              </html>
+</html>
