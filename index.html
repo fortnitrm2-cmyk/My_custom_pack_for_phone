@@ -26,6 +26,15 @@ body{background:var(--bg-main);color:var(--text-pr);font-family:var(--font);line
 .error-msg{color:#f85149;font-size:13px;margin-top:15px;display:none;font-weight:600}
 .shake{animation:shake 0.4s ease-in-out}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+/* --- ПАНЕЛЬ АДМИНИСТРАТОРА --- */
+#adminBtn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;background:var(--accent);border-radius:50%;display:none;justify-content:center;align-items:center;font-size:24px;cursor:pointer;z-index:9999;box-shadow:0 4px 20px var(--glow);transition:var(--trans)}
+#adminBtn:hover{transform:scale(1.1) rotate(90deg)}
+#adminPanel{position:fixed;bottom:80px;right:20px;width:320px;background:var(--bg-sec);border:1px solid var(--accent);border-radius:12px;padding:20px;z-index:9999;display:none;box-shadow:0 10px 40px rgba(0,0,0,0.8)}
+#adminPanel h3{color:var(--text-w);margin-bottom:15px;font-size:18px;display:flex;align-items:center;gap:8px}
+.admin-btn{width:100%;padding:10px;margin-bottom:10px;background:var(--bg-tert);border:1px solid var(--border);border-radius:6px;color:var(--text-w);cursor:pointer;font-family:var(--font);font-size:14px;transition:var(--trans);text-align:left;display:flex;align-items:center;gap:8px}
+.admin-btn:hover{background:var(--border);border-color:var(--accent)}
+.admin-input{width:100%;padding:10px;background:var(--bg-main);border:1px solid var(--border);border-radius:6px;color:var(--text-w);font-family:var(--font);font-size:14px;margin-bottom:10px;text-align:center;letter-spacing:1px}
 /* ------------------------- */
 
 ::-webkit-scrollbar{width:8px}
@@ -122,6 +131,7 @@ h1{font-size:38px}
 .step:not(:last-child)::after{left:19px}
 .step-number{width:40px;height:40px;font-size:16px}
 .cursor-dot,.cursor-outline{display:none}
+#adminPanel{width:calc(100% - 40px);right:20px}
 }
 </style>
 </head>
@@ -136,6 +146,23 @@ h1{font-size:38px}
         <input type="password" id="keyInput" class="lock-input" placeholder="Ваш ключ...">
         <button class="lock-btn" onclick="checkKey()">Войти</button>
         <p id="errorMsg" class="error-msg">Неверный ключ! Попробуйте еще раз.</p>
+    </div>
+</div>
+
+<!-- ПАНЕЛЬ АДМИНИСТРАТОРА -->
+<div id="adminBtn" onclick="toggleAdmin()">⚙️</div>
+<div id="adminPanel">
+    <h3>👑 Панель разработчика</h3>
+    <p style="font-size:12px;color:var(--text-sec);margin-bottom:15px;">Управление доступом к сайту.</p>
+    
+    <button class="admin-btn" onclick="generateNewKey()">🔄 Сгенерировать новый ключ</button>
+    <input type="text" id="newKeyDisplay" class="admin-input" readonly placeholder="Нажмите кнопку выше...">
+    
+    <button class="admin-btn" onclick="copyKeyToClipboard()">📋 Скопировать ключ</button>
+    <button class="admin-btn" onclick="lockSiteForMe()" style="color:#f85149; border-color:#f85149;">🔒 Перезапустить блокировку (для себя)</button>
+    
+    <div style="font-size:11px;color:var(--text-sec);margin-top:15px;border-top:1px solid var(--border);padding-top:10px;">
+        <b>Важно:</b> Чтобы ключ изменился у всех пользователей, вставь новый ключ в код `index.html` в переменную `correctKey`.
     </div>
 </div>
 
@@ -223,46 +250,85 @@ h1{font-size:38px}
 </footer>
 
 <script>
-// --- ЛОГИКА РАБОТЫ КЛЮЧА ---
-// Ключ по умолчанию: custom2026 (можешь поменять его ниже)
+// ==========================================
+// 1. ЛОГИКА РАБОТЫ КЛЮЧА (ДЛЯ ПОЛЬЗОВАТЕЛЕЙ)
+// ==========================================
+const correctKey = "custom2026"; // <--- СЮДА ВСТАВЛЯЙ НОВЫЙ КЛЮЧ ИЗ ПАНЕЛИ
+
 function checkKey() {
-    const correctKey = "custom2026"; 
     const inputKey = document.getElementById('keyInput').value;
     const lockScreen = document.getElementById('lockScreen');
     const lockBox = document.getElementById('lockBox');
     const errorMsg = document.getElementById('errorMsg');
 
     if (inputKey === correctKey) {
-        // Если ключ верный, скрываем экран и сохраняем в сессию
         lockScreen.style.display = 'none';
         sessionStorage.setItem('siteUnlocked', 'true');
     } else {
-        // Если неверный - показываем ошибку и трясем коробку
         errorMsg.style.display = 'block';
         lockBox.classList.add('shake');
         setTimeout(() => { lockBox.classList.remove('shake'); }, 400);
     }
 }
 
-// Проверка: если ключ уже вводили в этой сессии, не показываем экран
 if (sessionStorage.getItem('siteUnlocked') === 'true') {
     document.getElementById('lockScreen').style.display = 'none';
 }
 
-// Нажатие на Enter
 document.getElementById('keyInput').addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-        checkKey();
-    }
+    if (e.key === 'Enter') checkKey();
 });
-// ---------------------------
 
+// ==========================================
+// 2. ПАНЕЛЬ АДМИНИСТРАТОРА (ДЛЯ ТЕБЯ)
+// ==========================================
+const urlParams = new URLSearchParams(window.location.search);
+const adminPass = urlParams.get('admin');
+
+// Проверка секретного пароля в ссылке (?admin=admin123)
+if (adminPass === 'admin123') {
+    document.getElementById('adminBtn').style.display = 'flex';
+}
+
+function toggleAdmin() {
+    const panel = document.getElementById('adminPanel');
+    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+}
+
+function generateNewKey() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let result = "CUSTOM-";
+    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+    result += "-";
+    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+    
+    document.getElementById('newKeyDisplay').value = result;
+}
+
+function copyKeyToClipboard() {
+    const keyInput = document.getElementById('newKeyDisplay');
+    if (!keyInput.value) return alert("Сначала сгенерируй ключ!");
+    
+    keyInput.select();
+    keyInput.setSelectionRange(0, 99999); 
+    navigator.clipboard.writeText(keyInput.value);
+    alert("Ключ скопирован: " + keyInput.value + "\n\nТеперь вставь его в код на GitHub в переменную correctKey.");
+}
+
+function lockSiteForMe() {
+    sessionStorage.removeItem('siteUnlocked');
+    window.location.reload();
+}
+
+// ==========================================
+// 3. ОБЫЧНЫЕ АНИМАЦИИ САЙТА
+// ==========================================
 document.addEventListener('DOMContentLoaded',()=>{
 document.getElementById('year').textContent=new Date().getFullYear();
 const dot=document.getElementById('cursorDot'),outline=document.getElementById('cursorOutline');
 if(window.matchMedia("(pointer: fine)").matches){
 window.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';outline.animate({left:e.clientX+'px',top:e.clientY+'px'},{duration:500,fill:"forwards"})});
-document.querySelectorAll('a,button,.faq-question,.lock-btn').forEach(l=>{
+document.querySelectorAll('a,button,.faq-question,.lock-btn,.admin-btn').forEach(l=>{
 l.addEventListener('mouseenter',()=>{dot.style.width='12px';dot.style.height='12px';outline.style.width='60px';outline.style.height='60px';outline.style.borderColor='var(--accent-h)';outline.style.backgroundColor='rgba(137,87,229,.1)'});
 l.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';outline.style.width='40px';outline.style.height='40px';outline.style.borderColor='var(--accent)';outline.style.backgroundColor='transparent'});
 });
