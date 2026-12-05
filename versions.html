@@ -62,8 +62,8 @@
         .page-header { padding: 140px 20px 60px; text-align: center; position: relative; }
         .page-header::before {
             content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-            width: 600px; height: 400px; background: radial-gradient(circle, rgba(137, 87, 229, 0.1) 0%, transparent 70%);
-            z-index: -1;
+            width: 100%; max-width: 600px; height: 400px; background: radial-gradient(circle, rgba(137, 87, 229, 0.1) 0%, transparent 70%);
+            z-index: -1; pointer-events: none;
         }
         h1 { font-size: 48px; font-weight: 800; color: var(--text-white); margin-bottom: 15px; letter-spacing: -1px; }
         .page-header p { color: var(--text-secondary); font-size: 18px; }
@@ -87,7 +87,7 @@
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -41px; /* Выравнивание по линии */
+            left: -41px;
             top: 5px;
             width: 20px;
             height: 20px;
@@ -140,13 +140,13 @@
         .changelog { margin: 20px 0; }
         .changelog-title { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 10px; font-weight: 600; }
         .changelog ul { list-style: none; padding-left: 0; }
-        .changelog li { margin-bottom: 8px; font-size: 15px; display: flex; gap: 10px; }
-        .changelog li::before { content: '•'; color: var(--accent-purple); font-weight: bold; }
+        .changelog li { margin-bottom: 8px; font-size: 15px; display: flex; gap: 10px; align-items: flex-start; }
+        .changelog li::before { content: '•'; color: var(--accent-purple); font-weight: bold; font-size: 20px; line-height: 1; }
 
         .btn-download-small {
-            display: inline-flex; align-items: center; gap: 8px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
             background: var(--bg-tertiary); color: var(--text-white);
-            text-decoration: none; padding: 10px 20px; border-radius: 8px;
+            text-decoration: none; padding: 12px 20px; border-radius: 8px;
             font-size: 14px; font-weight: 600; border: 1px solid var(--border-color);
             transition: 0.2s; margin-top: 10px;
         }
@@ -155,16 +155,64 @@
         /* Подвал */
         footer { border-top: 1px solid var(--border-color); padding: 40px 20px; text-align: center; color: var(--text-secondary); font-size: 14px; }
 
-        /* Адаптивность */
+        /* =========================================
+           ОПТИМИЗАЦИЯ ПОД ТЕЛЕФОНЫ (Media Queries)
+           ========================================= */
         @media (max-width: 768px) {
-            header { flex-direction: column; gap: 15px; padding: 15px 5%; }
-            .nav-links { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; font-size: 14px; } /* Теперь меню видно на телефоне! */
-            .page-header { padding-top: 170px; }
-            h1 { font-size: 36px; }
-            .timeline { margin-left: 10px; padding-left: 20px; }
-            .timeline-item::before { left: -31px; }
-            .version-card { padding: 20px; }
+            /* Делаем шапку более компактной */
+            header { 
+                flex-direction: column; 
+                gap: 12px; 
+                padding: 15px 10px; 
+            }
+            
+            /* Меню на телефоне */
+            .nav-links { 
+                width: 100%;
+                justify-content: center; 
+                flex-wrap: wrap; 
+                gap: 20px; 
+                font-size: 14px; 
+            }
+            .nav-links a.active {
+                border-bottom-width: 1px;
+            }
+
+            /* Отступы заголовка */
+            .page-header { padding: 160px 15px 40px; }
+            h1 { font-size: 32px; }
+            .page-header p { font-size: 15px; }
+
+            /* Таймлайн прижимаем к левому краю, чтобы дать больше места тексту */
+            .timeline-section { padding: 20px 15px 80px; }
+            .timeline { margin-left: 8px; padding-left: 15px; }
+            
+            /* Точки на таймлайне */
+            .timeline-item::before { 
+                left: -25px; 
+                width: 16px; 
+                height: 16px; 
+                top: 6px;
+            }
+
+            /* Карточки версий */
+            .version-card { 
+                padding: 20px 15px; 
+                border-radius: 10px;
+            }
             .version-title { font-size: 20px; }
+            .badge-latest { font-size: 11px; padding: 3px 8px; }
+            .version-date { font-size: 12px; }
+
+            /* Списки изменений */
+            .changelog li { font-size: 14px; margin-bottom: 12px; }
+            
+            /* Кнопка скачивания на всю ширину */
+            .btn-download-small { 
+                width: 100%; 
+                padding: 14px 20px; 
+                font-size: 15px;
+            }
         }
     </style>
 </head>
@@ -178,8 +226,7 @@
         <div class="nav-links">
             <a href="index.html">Главная</a>
             <a href="versions.html" class="active">Версии</a>
-            <a href="guide.html" id="guideLink" style="display: none;">Гайд</a> <!-- Кнопка Гайда -->
-            <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" target="_blank">GitHub</a>
+            <a href="guide.html" id="guideLink" style="display: none;">Гайд</a> <!-- GitHub убрал -->
         </div>
     </header>
 
@@ -190,57 +237,53 @@
 
     <section class="timeline-section">
         <div class="timeline">
+            
             <!-- НОВАЯ ВЕРСИЯ 1.2 -->
-<div class="timeline-item latest">
-    <div class="version-card">
-        <div class="version-header">
-            <div class="version-title">
-                <span class="badge-latest">Актуальная</span>
-                1.2
-            </div>
-            <div class="version-date">декабрь 2026</div>
-        </div>
-        <div class="changelog">
-            <div class="changelog-title">Что нового:</div>
-            <ul>
-                <li>добавлена новая тема "winter".</li>
-                <li>теперь все разложено по папкам:"dezgan","авторские" да основа взята у "dezgan/kastom".</li>
-            </ul>
-        </div>
-        <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/Ogos/kastom.for.phone.1.2.zip" class="btn-download-small">⬇ Скачать ZIP</a>
-    </div>
-</div>
-            <!-- НОВАЯ ВЕРСИЯ 1.1 -->
-<div class="timeline-item">
-    <div class="version-card">
-        <div class="version-header">
-            <div class="version-title">
-                v1.1.0 
-            </div>
-            <div class="version-date">декабрь 2026</div>
-        </div>
-        <div class="changelog">
-            <div class="changelog-title">Что нового:</div>
-            <ul>
-                <li>Добавлены новые темы 
-                    1:тема из аниме "магическая битва" махито
-                    2: фиолетовая.</li>
-                <li>Исправлены баги в виджета.</li>
-            </ul>
-        </div>
-        <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/Ohgos/kastom.for.phone.1.1.zip" class="btn-download-small">⬇ Скачать ZIP</a>
-    </div>
-</div>
-            <!-- ВЕРСИЯ 1.0 (Самая первая) -->
-            <div class="timeline-item"> <!-- Исправлено с timelinelatest на timeline-item -->
+            <div class="timeline-item latest">
                 <div class="version-card">
                     <div class="version-header">
                         <div class="version-title">
-                            v1.0.0 
+                            <span class="badge-latest">Актуальная</span>
+                            1.2
                         </div>
+                        <div class="version-date">декабрь 2026</div>
+                    </div>
+                    <div class="changelog">
+                        <div class="changelog-title">Что нового:</div>
+                        <ul>
+                            <li>добавлена новая тема "winter".</li>
+                            <li>теперь все разложено по папкам:"dezgan","авторские" да основа взята у "dezgan/kastom".</li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/Ogos/kastom.for.phone.1.2.zip" class="btn-download-small">⬇ Скачать ZIP</a>
+                </div>
+            </div>
+
+            <!-- НОВАЯ ВЕРСИЯ 1.1 -->
+            <div class="timeline-item">
+                <div class="version-card">
+                    <div class="version-header">
+                        <div class="version-title">v1.1.0</div>
+                        <div class="version-date">декабрь 2026</div>
+                    </div>
+                    <div class="changelog">
+                        <div class="changelog-title">Что нового:</div>
+                        <ul>
+                            <li>Добавлены новые темы: 1) тема из аниме "магическая битва" махито, 2) фиолетовая.</li>
+                            <li>Исправлены баги в виджетах.</li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/Ohgos/kastom.for.phone.1.1.zip" class="btn-download-small">⬇ Скачать ZIP</a>
+                </div>
+            </div>
+
+            <!-- ВЕРСИЯ 1.0 -->
+            <div class="timeline-item">
+                <div class="version-card">
+                    <div class="version-header">
+                        <div class="version-title">v1.0.0</div>
                         <div class="version-date">Декабрь 2026</div>
                     </div>
-                    
                     <div class="changelog">
                         <div class="changelog-title">Что нового:</div>
                         <ul>
@@ -250,31 +293,9 @@
                             <li>Включено приложение для виджетов и виджет с часами.</li>
                         </ul>
                     </div>
-
-                    <!-- Ссылка на скачивание этой версии -->
-                    <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/%D0%AC%D0%B0%D1%8C%D0%B0%D1%8C%D0%B0/My_custom_pack_for_phone.zip" class="btn-download-small">
-                        ⬇ Скачать ZIP
-                    </a>
+                    <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone/releases/download/%D0%AC%D0%B0%D1%8C%D0%B0%D1%8C%D0%B0/My_custom_pack_for_phone.zip" class="btn-download-small">⬇ Скачать ZIP</a>
                 </div>
             </div>
-
-            <!-- Пример будущей версии (можешь удалить или оставить как шаблон) -->
-            <!-- 
-            <div class="timeline-item">
-                <div class="version-card">
-                    <div class="version-header">
-                        <div class="version-title">v0.9 Beta</div>
-                        <div class="version-date">Ноябрь 2026</div>
-                    </div>
-                    <div class="changelog">
-                        <div class="changelog-title">Изменения:</div>
-                        <ul>
-                            <li>Тестовый запуск тем.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            -->
 
         </div>
     </section>
@@ -282,16 +303,17 @@
     <footer>
         &copy; 2026 Custom Phone Pack. Сделано с душой.
     </footer>
-<script>
-    // Если ты админ, то ссылка "Главная" вернет тебя в админку и покажет кнопку Гайда
-    if (sessionStorage.getItem('isAdmin') === 'true') {
-        const guideLink = document.getElementById('guideLink');
-        if (guideLink) guideLink.style.display = 'block';
 
-        document.querySelectorAll('a[href="index.html"]').forEach(link => {
-            link.href = 'index.html?admin=admin123';
-        });
-    }
-</script>
+    <script>
+        // Если ты админ, то ссылка "Главная" вернет тебя в админку и покажет кнопку Гайда
+        if (sessionStorage.getItem('isAdmin') === 'true') {
+            const guideLink = document.getElementById('guideLink');
+            if (guideLink) guideLink.style.display = 'block';
+
+            document.querySelectorAll('a[href="index.html"]').forEach(link => {
+                link.href = 'index.html?admin=admin123';
+            });
+        }
+    </script>
 </body>
 </html>
