@@ -28,13 +28,32 @@ body{background:var(--bg-main);color:var(--text-pr);font-family:var(--font);line
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 
 /* --- ПАНЕЛЬ АДМИНИСТРАТОРА --- */
-#adminBtn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;background:var(--accent);border-radius:50%;display:none;justify-content:center;align-items:center;font-size:24px;cursor:pointer;z-index:9999;box-shadow:0 4px 20px var(--glow);transition:var(--trans)}
-#adminBtn:hover{transform:scale(1.1) rotate(90deg)}
-#adminPanel{position:fixed;bottom:80px;right:20px;width:320px;background:var(--bg-sec);border:1px solid var(--accent);border-radius:12px;padding:20px;z-index:9999;display:none;box-shadow:0 10px 40px rgba(0,0,0,0.8)}
-#adminPanel h3{color:var(--text-w);margin-bottom:15px;font-size:18px;display:flex;align-items:center;gap:8px}
-.admin-btn{width:100%;padding:10px;margin-bottom:10px;background:var(--bg-tert);border:1px solid var(--border);border-radius:6px;color:var(--text-w);cursor:pointer;font-family:var(--font);font-size:14px;transition:var(--trans);text-align:left;display:flex;align-items:center;gap:8px}
-.admin-btn:hover{background:var(--border);border-color:var(--accent)}
-.admin-input{width:100%;padding:10px;background:var(--bg-main);border:1px solid var(--border);border-radius:6px;color:var(--text-w);font-family:var(--font);font-size:14px;margin-bottom:10px;text-align:center;letter-spacing:1px}
+#adminBtn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;background:var(--accent);border-radius:50%;display:none;justify-content:center;align-items:center;font-size:24px;cursor:pointer;z-index:9999;box-shadow:0 4px 20px var(--glow);transition:transform 0.4s ease}
+#adminBtn:hover{transform:scale(1.1) rotate(180deg)}
+#adminBtn.active{animation:spin 3s linear infinite;transform:scale(1.1)}
+@keyframes spin{100%{transform:rotate(360deg)}}
+
+#adminPanel{position:fixed;bottom:80px;right:20px;width:340px;background:var(--bg-sec);border:1px solid var(--accent);border-radius:16px;padding:20px;z-index:9999;display:none;box-shadow:0 10px 40px rgba(0,0,0,0.8);max-height:80vh;overflow-y:auto;animation:fadeInUp 0.3s ease}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.admin-header h3{color:var(--text-w);font-size:18px;display:flex;align-items:center;gap:8px}
+.close-admin{background:none;border:none;color:var(--text-sec);font-size:24px;cursor:pointer;transition:var(--trans)}
+.close-admin:hover{color:#f85149;transform:scale(1.2)}
+.admin-section{margin-bottom:20px;background:var(--bg-main);padding:15px;border-radius:10px;border:1px solid var(--border)}
+.admin-section h4{color:var(--text-w);font-size:14px;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;color:var(--accent-h)}
+.admin-btn{width:100%;padding:10px;margin-bottom:8px;background:var(--bg-tert);border:1px solid var(--border);border-radius:6px;color:var(--text-w);cursor:pointer;font-family:var(--font);font-size:13px;transition:var(--trans);text-align:left;display:flex;align-items:center;gap:8px}
+.admin-btn:hover{background:var(--border);border-color:var(--accent);transform:translateX(5px)}
+.admin-btn.danger{color:#f85149;border-color:rgba(248,81,73,0.3)}
+.admin-btn.danger:hover{background:rgba(248,81,73,0.1);border-color:#f85149}
+.admin-input{width:100%;padding:10px;background:var(--bg-sec);border:1px solid var(--border);border-radius:6px;color:var(--text-w);font-family:var(--font);font-size:14px;margin-bottom:10px;text-align:center;letter-spacing:1px}
+.admin-info{font-size:11px;color:var(--text-sec);margin-top:5px}
+.admin-info span{color:var(--success);font-weight:bold}
+.color-picker{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.color-dot{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:var(--trans)}
+.color-dot:hover{transform:scale(1.2);border-color:#fff}
+.color-dot.purple{background:#8957e5}
+.color-dot.green{background:#238636}
+.color-dot.gold{background:#e3b341}
+.color-dot.blue{background:#58a6ff}
 /* ------------------------- */
 
 ::-webkit-scrollbar{width:8px}
@@ -152,17 +171,34 @@ h1{font-size:38px}
 <!-- ПАНЕЛЬ АДМИНИСТРАТОРА -->
 <div id="adminBtn" onclick="toggleAdmin()">⚙️</div>
 <div id="adminPanel">
-    <h3>👑 Панель разработчика</h3>
-    <p style="font-size:12px;color:var(--text-sec);margin-bottom:15px;">Управление доступом к сайту.</p>
+    <div class="admin-header">
+        <h3>👑 Админ-Панель</h3>
+        <button class="close-admin" onclick="toggleAdmin()">×</button>
+    </div>
     
-    <button class="admin-btn" onclick="generateNewKey()">🔄 Сгенерировать новый ключ</button>
-    <input type="text" id="newKeyDisplay" class="admin-input" readonly placeholder="Нажмите кнопку выше...">
-    
-    <button class="admin-btn" onclick="copyKeyToClipboard()">📋 Скопировать ключ</button>
-    <button class="admin-btn" onclick="lockSiteForMe()" style="color:#f85149; border-color:#f85149;">🔒 Перезапустить блокировку (для себя)</button>
-    
-    <div style="font-size:11px;color:var(--text-sec);margin-top:15px;border-top:1px solid var(--border);padding-top:10px;">
-        <b>Важно:</b> Чтобы ключ изменился у всех пользователей, вставь новый ключ в код `index.html` в переменную `correctKey`.
+    <div class="admin-section">
+        <h4>🔑 Ключи доступа</h4>
+        <button class="admin-btn" onclick="generateNewKey()">🔄 Сгенерировать новый</button>
+        <input type="text" id="newKeyDisplay" class="admin-input" readonly placeholder="Нажмите кнопку...">
+        <button class="admin-btn" onclick="copyKeyToClipboard()">📋 Скопировать ключ</button>
+        <div class="admin-info">Текущий ключ в коде: <span id="currentKeyDisplay"></span></div>
+    </div>
+
+    <div class="admin-section">
+        <h4>🎨 Локальная тема</h4>
+        <p class="admin-info" style="margin-bottom:10px;">Посмотреть, как выглядит сайт с другим цветом (только для тебя).</p>
+        <div class="color-picker">
+            <div class="color-dot purple" onclick="changeAccent('#8957e5', '#a371f7')"></div>
+            <div class="color-dot green" onclick="changeAccent('#238636', '#2ea043')"></div>
+            <div class="color-dot gold" onclick="changeAccent('#e3b341', '#f0c14b')"></div>
+            <div class="color-dot blue" onclick="changeAccent('#58a6ff', '#79b8ff')"></div>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <h4>🛠️ Утилиты</h4>
+        <button class="admin-btn" onclick="copyAdminLink()">🔗 Скопировать ссылку на админку</button>
+        <button class="admin-btn danger" onclick="lockSiteForMe()">🔒 Перезапустить блокировку</button>
     </div>
 </div>
 
@@ -285,14 +321,22 @@ document.getElementById('keyInput').addEventListener('keypress', function (e) {
 const urlParams = new URLSearchParams(window.location.search);
 const adminPass = urlParams.get('admin');
 
-// Проверка секретного пароля в ссылке (?admin=admin123)
 if (adminPass === 'admin123') {
     document.getElementById('adminBtn').style.display = 'flex';
+    document.getElementById('currentKeyDisplay').innerText = correctKey;
 }
 
 function toggleAdmin() {
     const panel = document.getElementById('adminPanel');
-    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    const btn = document.getElementById('adminBtn');
+    
+    if (panel.style.display === 'block') {
+        panel.style.display = 'none';
+        btn.classList.remove('active');
+    } else {
+        panel.style.display = 'block';
+        btn.classList.add('active');
+    }
 }
 
 function generateNewKey() {
@@ -315,9 +359,22 @@ function copyKeyToClipboard() {
     alert("Ключ скопирован: " + keyInput.value + "\n\nТеперь вставь его в код на GitHub в переменную correctKey.");
 }
 
+function copyAdminLink() {
+    const link = window.location.origin + window.location.pathname + '?admin=admin123';
+    navigator.clipboard.writeText(link);
+    alert("Ссылка на админку скопирована:\n" + link);
+}
+
 function lockSiteForMe() {
     sessionStorage.removeItem('siteUnlocked');
     window.location.reload();
+}
+
+// Смена цветов локально
+function changeAccent(mainColor, hoverColor) {
+    document.documentElement.style.setProperty('--accent', mainColor);
+    document.documentElement.style.setProperty('--accent-h', hoverColor);
+    document.documentElement.style.setProperty('--glow', mainColor + '66'); // прозрачность для свечения
 }
 
 // ==========================================
@@ -328,7 +385,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const dot=document.getElementById('cursorDot'),outline=document.getElementById('cursorOutline');
 if(window.matchMedia("(pointer: fine)").matches){
 window.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';outline.animate({left:e.clientX+'px',top:e.clientY+'px'},{duration:500,fill:"forwards"})});
-document.querySelectorAll('a,button,.faq-question,.lock-btn,.admin-btn').forEach(l=>{
+document.querySelectorAll('a,button,.faq-question,.lock-btn,.admin-btn,.color-dot').forEach(l=>{
 l.addEventListener('mouseenter',()=>{dot.style.width='12px';dot.style.height='12px';outline.style.width='60px';outline.style.height='60px';outline.style.borderColor='var(--accent-h)';outline.style.backgroundColor='rgba(137,87,229,.1)'});
 l.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';outline.style.width='40px';outline.style.height='40px';outline.style.borderColor='var(--accent)';outline.style.backgroundColor='transparent'});
 });
