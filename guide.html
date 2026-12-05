@@ -127,6 +127,12 @@ h1{color:var(--text-w);font-size:36px;margin-bottom:10px}
     </div>
 
 </div>
-
+<script>
+    if (sessionStorage.getItem('isAdmin') === 'true') {
+        document.querySelectorAll('a[href="index.html"]').forEach(link => {
+            link.href = 'index.html?admin=admin123';
+        });
+    }
+</script>
 </body>
 </html>
