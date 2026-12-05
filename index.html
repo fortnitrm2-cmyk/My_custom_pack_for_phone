@@ -348,11 +348,17 @@ document.getElementById('keyInput').addEventListener('keypress', function (e) {
 const urlParams = new URLSearchParams(window.location.search);
 const adminPass = urlParams.get('admin');
 
+// Если в ссылке есть пароль, запоминаем админа в памяти браузера
 if (adminPass === 'admin123') {
+    sessionStorage.setItem('isAdmin', 'true');
+}
+
+// Проверяем: если ты уже заходил как админ, показываем панель
+if (sessionStorage.getItem('isAdmin') === 'true') {
     document.getElementById('adminBtn').style.display = 'flex';
     document.getElementById('currentKeyDisplay').innerText = correctKey;
-
-        if(document.getElementById('guideLink')) document.getElementById('guideLink').style.display = 'block';
+    
+    if(document.getElementById('guideLink')) document.getElementById('guideLink').style.display = 'block';
     if(document.getElementById('guideLinkMobile')) document.getElementById('guideLinkMobile').style.display = 'flex';
 }
 
