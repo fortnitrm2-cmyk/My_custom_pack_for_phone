@@ -280,6 +280,13 @@
     <footer>
         &copy; 2026 Custom Phone Pack. Сделано с душой.
     </footer>
-
+<script>
+    // Если ты админ, то ссылка "Главная" вернет тебя в админку
+    if (sessionStorage.getItem('isAdmin') === 'true') {
+        document.querySelectorAll('a[href="index.html"]').forEach(link => {
+            link.href = 'index.html?admin=admin123';
+        });
+    }
+</script>
 </body>
               </html>
