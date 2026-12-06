@@ -108,7 +108,7 @@ body.light-mode #adminOverlay{background:rgba(255,255,255,0.6)}
 .cursor-outline{width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .1s ease-out,width .2s,height .2s;opacity:.5}
 .scroll-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--accent),var(--text-w));z-index:10000;transition:width .1s;box-shadow:0 0 10px var(--glow)}
 
-/* --- ШАПКА САЙТА (ИСПРАВЛЕННАЯ) --- */
+/* --- ШАПКА САЙТА --- */
 header{position:fixed;top:0;left:0;width:100%;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(13,17,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:var(--trans)}
 body.light-mode header{background:rgba(246,248,250,.85)}
 header.scrolled{border-bottom:1px solid var(--border);background:rgba(13,17,23,.95)}
@@ -142,8 +142,11 @@ body.light-mode header.scrolled{background:rgba(246,248,250,.95)}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(137,87,229,.15) 0%,transparent 60%);border-radius:50%;z-index:-1;pointer-events:none}
 body.light-mode .hero::before{background:radial-gradient(circle,rgba(137,87,229,.08) 0%,transparent 60%)}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(137,87,229,.1);border:1px solid var(--accent);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:600;color:var(--text-w);margin-bottom:30px;animation:fadeInDown .8s ease}
-.badge span{width:8px;height:8px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
+
+/* ИСПРАВЛЕННЫЙ БЕЙДЖ (ЧТОБЫ НЕ СЪЕЗЖАЛ) */
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(137,87,229,.1);border:1px solid var(--accent);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:600;color:var(--text-w);margin-bottom:30px;animation:fadeInDown .8s ease;white-space:nowrap;max-width:100%}
+.badge span:first-child{flex-shrink:0;width:8px;height:8px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
+
 h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.1;letter-spacing:-2px;color:var(--text-w);margin-bottom:24px;animation:fadeInUp .8s ease .2s backwards}
 .gradient-text{background:linear-gradient(90deg,#a371f7,#58a6ff,#a371f7);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradientShift 4s linear infinite}
 .hero-desc{font-size:clamp(16px,2vw,20px);color:var(--text-sec);max-width:650px;margin-bottom:40px;animation:fadeInUp .8s ease .4s backwards}
@@ -205,18 +208,10 @@ footer{background:var(--bg-main);border-top:1px solid var(--border);padding:60px
 @keyframes pulse{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(35,134,54,.7)}70%{transform:scale(1);box-shadow:0 0 0 10px rgba(35,134,54,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(35,134,54,0)}}
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-/* =========================================
-   ОПТИМИЗАЦИЯ ПОД ТЕЛЕФОНЫ (ИСПРАВЛЕНО)
-   ========================================= */
 @media(max-width:768px){
     header { padding: 10px 15px; }
-    
-    /* Прячем ПК меню */
     .desktop-menu { display: none; }
-    
-    /* Показываем гамбургер */
     .mobile-menu-btn { display: flex; }
-    
     h1 { font-size: 38px; }
     .hero-actions { flex-direction: column; width: 100%; }
     .btn { width: 100%; }
@@ -422,7 +417,7 @@ footer{background:var(--bg-main);border-top:1px solid var(--border);padding:60px
 </div>
 
 <div class="stats-container">
-<div class="stat-item"><span class="stat-number counter" data-target="6">0</span><span class="stat-label" data-i18n="stat_1">Уникальных тем</span></div>
+<div class="stat-item"><span class="stat-number counter" data-target="7">0</span><span class="stat-label" data-i18n="stat_1">Уникальных тем</span></div>
 <div class="stat-item"><span class="stat-number counter" data-target="2">0</span><span class="stat-label" data-i18n="stat_2">Утилиты и виджеты</span></div>
 <div class="stat-item"><span class="stat-number counter" data-target="100">0</span><span class="stat-label" data-i18n="stat_3">% Бесплатно</span></div>
 </div>
@@ -438,9 +433,15 @@ footer{background:var(--bg-main);border-top:1px solid var(--border);padding:60px
 <div class="grid-layout">
 <div class="card">
 <div class="card-icon">🎨</div>
-<h3 data-i18n="feat_1_title">4 темы с обычными цветами</h3>
+<h3 data-i18n="feat_1_title">7 тем с обычными цветами</h3>
 <p data-i18n="feat_1_desc">Строгие и минималистичные решения. В комплекте: виджеты и обои. В будущем обновляется.</p>
-<ul class="card-list"><li>Black (AMOLED)</li><li>Black-White</li><li>Blue (Neon)</li><li>Red (Crimson)</li></ul>
+<ul class="card-list">
+    <li>Black (AMOLED)</li>
+    <li>Black-White</li>
+    <li>Blue (Neon)</li>
+    <li>Red (Crimson)</li>
+    <li>Winter</li>
+</ul>
 </div>
 <div class="card">
 <div class="card-icon">⚔️</div>
@@ -493,7 +494,6 @@ function toggleMobileMenu() {
     menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
 }
 
-// Закрываем меню при клике на ссылку
 document.querySelectorAll('.mobile-dropdown a').forEach(link => {
     link.addEventListener('click', () => {
         document.getElementById('mobileMenu').style.display = 'none';
@@ -509,7 +509,7 @@ const translations = {
         btn_download: "Скачать пакет (ZIP)", btn_see: "Посмотреть содержимое", like_text: "Нравится",
         stat_1: "Уникальных тем", stat_2: "Утилиты и виджеты", stat_3: "% Бесплатно",
         feat_title: "Что внутри архива?", feat_desc: "Всё необходимое для мгновенного преображения интерфейса.",
-        feat_1_title: "4 темы с обычными цветами", feat_1_desc: "Строгие и минималистичные решения. В комплекте: виджеты и обои. В будущем обновляется.",
+        feat_1_title: "7 тем с обычными цветами", feat_1_desc: "Строгие и минималистичные решения. В комплекте: виджеты и обои. В будущем обновляется.",
         feat_2_title: "2 аниме-стиля", feat_2_desc: "Для тех, кто хочет выделиться. В комплекте: виджеты, обои и эксклюзивные баннеры. В будущем обновляется.",
         feat_3_title: "Утилита для виджетов", feat_3_desc: "Инструменты для тонкой настройки рабочего стола и вывода полезной информации.",
         step_title: "Как это установить?", step_desc: "Процесс занимает не более 2-х минут.",
@@ -529,7 +529,7 @@ const translations = {
         btn_download: "Download Pack (ZIP)", btn_see: "See Contents", like_text: "Like",
         stat_1: "Unique Themes", stat_2: "Utils & Widgets", stat_3: "% Free",
         feat_title: "What's inside?", feat_desc: "Everything you need to instantly transform your interface.",
-        feat_1_title: "4 Classic Themes", feat_1_desc: "Strict and minimalist solutions. Includes: widgets and wallpapers. Updated in the future.",
+        feat_1_title: "7 Classic Themes", feat_1_desc: "Strict and minimalist solutions. Includes: widgets and wallpapers. Updated in the future.",
         feat_2_title: "2 Anime Styles", feat_2_desc: "For those who want to stand out. Includes: widgets, wallpapers and exclusive banners. Updated in the future.",
         feat_3_title: "Widget Utility", feat_3_desc: "Tools for fine-tuning your desktop and displaying useful info.",
         step_title: "How to install?", step_desc: "Takes no more than 2 minutes.",
@@ -848,4 +848,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 </body>
-                                                                                                                                                                                                                                                     </html>
+               </html>
