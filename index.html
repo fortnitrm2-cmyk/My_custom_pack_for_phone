@@ -11,20 +11,8 @@
 :root{--bg-main:#0d1117;--bg-sec:#161b22;--bg-tert:#21262d;--border:#30363d;--border-h:#8b949e;--text-pr:#c9d1d9;--text-sec:#8b949e;--text-w:#fff;--accent:#8957e5;--accent-h:#a371f7;--glow:rgba(137,87,229,0.4);--success:#238636;--font:'Poppins',sans-serif;--trans:0.2s ease}
 
 /* --- СВЕТЛАЯ ТЕМА --- */
-body.light-mode {
-    --bg-main: #f6f8fa;
-    --bg-sec: #ffffff;
-    --bg-tert: #eaeef2;
-    --border: #d0d7de;
-    --border-h: #8c959f;
-    --text-pr: #24292f;
-    --text-sec: #57606a;
-    --text-w: #000000;
-}
-body.light-mode .gradient-text {
-    background: linear-gradient(90deg, #7f00ff, #0077ff, #7f00ff);
-    -webkit-background-clip: text;
-}
+body.light-mode {--bg-main:#f6f8fa;--bg-sec:#ffffff;--bg-tert:#eaeef2;--border:#d0d7de;--border-h:#8c959f;--text-pr:#24292f;--text-sec:#57606a;--text-w:#000000;}
+body.light-mode .gradient-text {background: linear-gradient(90deg, #7f00ff, #0077ff, #7f00ff);-webkit-background-clip: text;}
 body.light-mode .lock-box, body.light-mode .admin-window { box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
 /* -------------------- */
 
@@ -87,7 +75,7 @@ body.light-mode #qrModal{background:rgba(255,255,255,0.8)}
 .shake{animation:shake 0.4s ease-in-out}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 
-/* Панель админа и шапка */
+/* Панель админа */
 #adminBtn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;background:var(--accent);border-radius:50%;display:none;justify-content:center;align-items:center;font-size:24px;cursor:pointer;z-index:10005;box-shadow:0 4px 20px var(--glow);transition:transform 0.4s ease}
 #adminBtn:hover{transform:scale(1.1) rotate(180deg)}
 #adminBtn.active{animation:spin 3s linear infinite;transform:scale(1.1)}
@@ -119,22 +107,38 @@ body.light-mode #adminOverlay{background:rgba(255,255,255,0.6)}
 .cursor-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s;box-shadow:0 0 10px var(--glow)}
 .cursor-outline{width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .1s ease-out,width .2s,height .2s;opacity:.5}
 .scroll-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--accent),var(--text-w));z-index:10000;transition:width .1s;box-shadow:0 0 10px var(--glow)}
-header{position:fixed;top:0;left:0;width:100%;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(13,17,23,.8);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:var(--trans)}
-body.light-mode header{background:rgba(246,248,250,.8)}
+
+/* --- ШАПКА САЙТА (ИСПРАВЛЕННАЯ) --- */
+header{position:fixed;top:0;left:0;width:100%;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(13,17,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:var(--trans)}
+body.light-mode header{background:rgba(246,248,250,.85)}
 header.scrolled{border-bottom:1px solid var(--border);background:rgba(13,17,23,.95)}
 body.light-mode header.scrolled{background:rgba(246,248,250,.95)}
 .logo-container{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
 .logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),#00d2ff);border-radius:8px;display:flex;justify-content:center;align-items:center;font-weight:800;color:#fff;font-size:18px}
 .logo-text{font-size:20px;font-weight:700;color:var(--text-w)}
+
+/* Десктопное меню (ПК) */
+.desktop-menu{display:flex;align-items:center;gap:20px}
 .nav-links{display:flex;gap:20px;align-items:center}
 .nav-links a{color:var(--text-sec);text-decoration:none;font-size:15px;font-weight:500;transition:var(--trans)}
 .nav-links a:hover{color:var(--text-w)}
-.header-icons{display:flex;gap:10px;align-items:center;margin-left:10px}
-.icon-btn{background:var(--bg-tert);border:1px solid var(--border);color:var(--text-pr);width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;justify-content:center;align-items:center;font-size:18px;transition:var(--trans)}
+.header-icons{display:flex;gap:8px;align-items:center}
+.icon-btn{background:var(--bg-tert);border:1px solid var(--border);color:var(--text-pr);width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;justify-content:center;align-items:center;font-size:16px;transition:var(--trans)}
 .icon-btn:hover{background:var(--border);color:var(--text-w);transform:scale(1.05)}
-.btn-github{background:var(--bg-tert);border:1px solid var(--border);padding:8px 16px;border-radius:6px;color:var(--text-w)!important;display:flex;align-items:center;gap:8px}
+.btn-github{background:var(--bg-tert);border:1px solid var(--border);padding:8px 16px;border-radius:6px;color:var(--text-w)!important;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px}
 .btn-github:hover{background:var(--border)}
-.btn-mobile{display:none}
+
+/* Мобильная кнопка (Гамбургер) */
+.mobile-menu-btn{display:none;background:var(--bg-tert);border:1px solid var(--border);color:var(--text-w);width:40px;height:40px;border-radius:8px;font-size:20px;cursor:pointer;align-items:center;justify-content:center}
+.mobile-menu-btn:hover{border-color:var(--accent)}
+
+/* Выпадающее мобильное меню */
+.mobile-dropdown{position:fixed;top:70px;left:0;width:100%;background:var(--bg-sec);border-bottom:1px solid var(--border);padding:20px;display:none;flex-direction:column;gap:15px;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,0.5);animation:fadeInDown 0.3s ease}
+.mobile-dropdown a{color:var(--text-w);text-decoration:none;font-size:16px;font-weight:600;padding:10px;border-radius:8px;background:var(--bg-main);text-align:center}
+.mobile-dropdown a:hover{background:var(--border)}
+.mobile-icons-row{display:flex;justify-content:center;gap:15px;margin-top:10px;padding-top:15px;border-top:1px solid var(--border)}
+
+/* Основной контент */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(137,87,229,.15) 0%,transparent 60%);border-radius:50%;z-index:-1;pointer-events:none}
 body.light-mode .hero::before{background:radial-gradient(circle,rgba(137,87,229,.08) 0%,transparent 60%)}
@@ -201,22 +205,29 @@ footer{background:var(--bg-main);border-top:1px solid var(--border);padding:60px
 @keyframes pulse{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(35,134,54,.7)}70%{transform:scale(1);box-shadow:0 0 0 10px rgba(35,134,54,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(35,134,54,0)}}
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
+/* =========================================
+   ОПТИМИЗАЦИЯ ПОД ТЕЛЕФОНЫ (ИСПРАВЛЕНО)
+   ========================================= */
 @media(max-width:768px){
-header{padding:10px 3%}
-.nav-links{display:none}
-.btn-mobile{display:inline-flex;align-items:center;justify-content:center;background:var(--bg-tert);border:1px solid var(--border);padding:6px 12px;border-radius:6px;color:var(--text-w);text-decoration:none;font-size:13px;font-weight:600;transition:var(--trans)}
-.header-icons{gap:5px;margin-left:5px}
-.icon-btn{width:32px;height:32px;font-size:16px}
-h1{font-size:38px}
-.hero-actions{flex-direction:column;width:100%}
-.btn{width:100%}
-.like-container{width:100%;justify-content:center}
-.step{gap:15px}
-.step:not(:last-child)::after{left:19px}
-.step-number{width:40px;height:40px;font-size:16px}
-.cursor-dot,.cursor-outline{display:none}
-.admin-window{padding:15px}
-.clock-time{font-size:32px}
+    header { padding: 10px 15px; }
+    
+    /* Прячем ПК меню */
+    .desktop-menu { display: none; }
+    
+    /* Показываем гамбургер */
+    .mobile-menu-btn { display: flex; }
+    
+    h1 { font-size: 38px; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .btn { width: 100%; }
+    .like-container { width: 100%; justify-content: center; }
+    .step { gap: 15px; }
+    .step:not(:last-child)::after { left: 19px; }
+    .step-number { width: 40px; height: 40px; font-size: 16px; }
+    .cursor-dot, .cursor-outline { display: none; }
+    .admin-window { padding: 15px; }
+    .clock-time { font-size: 32px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
 }
 </style>
 </head>
@@ -352,26 +363,48 @@ h1{font-size:38px}
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-outline" id="cursorOutline"></div>
 
+<!-- ШАПКА -->
 <header id="header">
-<a href="#" class="logo-container" onclick="logoClick(event)">
-    <div class="logo-icon">C</div><div class="logo-text">CustomPack</div>
-</a>
-<div class="header-icons">
-    <button class="icon-btn" onclick="toggleLang()" id="langBtn">🌐</button>
-    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-    <button class="icon-btn" onclick="shareSite()" title="Поделиться сайтом">📤</button> <!-- НОВАЯ КНОПКА ПОДЕЛИТЬСЯ -->
-    <button class="icon-btn" onclick="showQRCode()" id="qrBtn">📱</button>
-</div>
-<a href="versions.html" class="btn-mobile">Версии</a>
-<div class="nav-links">
-<a href="versions.html">Версии</a>
-<a href="guide.html" id="guideLink" style="display: none;">Гайд</a>
-<a href="#features">Темы</a>
-<a href="#install">Установка</a>
-<a href="#faq">FAQ</a>
-<a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" class="btn-github" target="_blank"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a>
-</div>
+    <a href="#" class="logo-container" onclick="logoClick(event)">
+        <div class="logo-icon">C</div><div class="logo-text">CustomPack</div>
+    </a>
+
+    <!-- Меню для ПК -->
+    <div class="desktop-menu">
+        <div class="nav-links">
+            <a href="versions.html">Версии</a>
+            <a href="guide.html" id="guideLink" style="display: none;">Гайд</a>
+            <a href="#features">Темы</a>
+            <a href="#install">Установка</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone" class="btn-github" target="_blank">GitHub</a>
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="toggleLang()" id="langBtn">🌐</button>
+            <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+            <button class="icon-btn" onclick="shareSite()">📤</button>
+            <button class="icon-btn" onclick="showQRCode()">📱</button>
+        </div>
+    </div>
+
+    <!-- Кнопка Гамбургер для Телефона -->
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
 </header>
+
+<!-- ВЫПАДАЮЩЕЕ МЕНЮ ДЛЯ ТЕЛЕФОНА -->
+<div class="mobile-dropdown" id="mobileMenu">
+    <a href="versions.html">Версии</a>
+    <a href="guide.html" id="guideLinkMobile" style="display: none;">Гайд</a>
+    <a href="#features">Темы</a>
+    <a href="#install">Установка</a>
+    <a href="#faq">FAQ</a>
+    <div class="mobile-icons-row">
+        <button class="icon-btn" onclick="toggleLang()" id="langBtnMobile">🌐</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtnMobile">🌙</button>
+        <button class="icon-btn" onclick="shareSite()">📤</button>
+        <button class="icon-btn" onclick="showQRCode()">📱</button>
+    </div>
+</div>
 
 <section class="hero">
 <div class="badge" id="versionBadge"><span></span> <span data-i18n="badge_text">Обновление v1.2 доступно</span></div>
@@ -453,7 +486,22 @@ h1{font-size:38px}
 
 <script>
 // ==========================================
-// 1. ЯЗЫКИ И СЛОВАРЬ (RU / EN)
+// МОБИЛЬНОЕ МЕНЮ (ГАМБУРГЕР)
+// ==========================================
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// Закрываем меню при клике на ссылку
+document.querySelectorAll('.mobile-dropdown a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').style.display = 'none';
+    });
+});
+
+// ==========================================
+// ЯЗЫКИ И ТЕМА
 // ==========================================
 const translations = {
     ru: {
@@ -511,7 +559,9 @@ function applyLanguage(lang) {
             }
         }
     });
-    document.getElementById('langBtn').innerText = lang === 'ru' ? '🇷🇺' : '🇬🇧';
+    const btnText = lang === 'ru' ? '🇷🇺' : '🇬🇧';
+    if(document.getElementById('langBtn')) document.getElementById('langBtn').innerText = btnText;
+    if(document.getElementById('langBtnMobile')) document.getElementById('langBtnMobile').innerText = btnText;
     currentLang = lang;
     localStorage.setItem('siteLang', lang);
 }
@@ -521,19 +571,17 @@ function toggleLang() {
     applyLanguage(newLang);
 }
 
-// ==========================================
-// 2. СВЕТЛАЯ / ТЕМНАЯ ТЕМА
-// ==========================================
 let currentTheme = localStorage.getItem('siteTheme') || 'dark';
 
 function applyTheme(theme) {
+    const icon = theme === 'light' ? '☀️' : '🌙';
     if (theme === 'light') {
         document.body.classList.add('light-mode');
-        document.getElementById('themeBtn').innerText = '☀️';
     } else {
         document.body.classList.remove('light-mode');
-        document.getElementById('themeBtn').innerText = '🌙';
     }
+    if(document.getElementById('themeBtn')) document.getElementById('themeBtn').innerText = icon;
+    if(document.getElementById('themeBtnMobile')) document.getElementById('themeBtnMobile').innerText = icon;
     currentTheme = theme;
     localStorage.setItem('siteTheme', theme);
 }
@@ -549,36 +597,26 @@ function resetUserPrefs() {
 }
 
 // ==========================================
-// 3. ГЕНЕРАТОР QR-КОДА И ПОДЕЛИТЬСЯ
+// QR И ПОДЕЛИТЬСЯ
 // ==========================================
 function showQRCode() {
     const cleanUrl = window.location.origin + window.location.pathname;
-    const qrImg = document.getElementById('qrImg');
-    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(cleanUrl)}`;
+    document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(cleanUrl)}`;
     document.getElementById('qrModal').style.display = 'flex';
 }
 
 function shareSite() {
     const cleanUrl = window.location.origin + window.location.pathname;
-    const shareData = {
-        title: 'Custom Phone Pack | Premium Mods',
-        text: 'Зацени этот крутой пак для кастомизации телефона!',
-        url: cleanUrl
-    };
-
-    // Если браузер поддерживает нативное меню "Поделиться" (обычно телефоны)
     if (navigator.share) {
-        navigator.share(shareData)
-            .catch((err) => console.log('Ошибка при попытке поделиться:', err));
+        navigator.share({ title: 'Custom Phone Pack', text: 'Зацени этот пак!', url: cleanUrl }).catch(()=>{});
     } else {
-        // Если не поддерживает (обычно ПК) - копируем ссылку
         navigator.clipboard.writeText(cleanUrl);
-        alert("Ссылка на сайт скопирована! Можешь отправить её другу.");
+        alert("Ссылка скопирована!");
     }
 }
 
 // ==========================================
-// 4. БЛОКИРОВКА САЙТА И КЛЮЧИ
+// БЛОКИРОВКА И АДМИНКА
 // ==========================================
 const correctKey = "custom2026"; 
 let isMaintenance = false; 
@@ -586,17 +624,13 @@ let isMaintenance = false;
 function checkKey() {
     if (isMaintenance) return;
     const inputKey = document.getElementById('keyInput').value;
-    const lockScreen = document.getElementById('lockScreen');
-    const lockBox = document.getElementById('lockBox');
-    const errorMsg = document.getElementById('errorMsg');
-
     if (inputKey === correctKey) {
-        lockScreen.style.display = 'none';
+        document.getElementById('lockScreen').style.display = 'none';
         sessionStorage.setItem('siteUnlocked', 'true');
     } else {
-        errorMsg.style.display = 'block';
-        lockBox.classList.add('shake');
-        setTimeout(() => { lockBox.classList.remove('shake'); }, 400);
+        document.getElementById('errorMsg').style.display = 'block';
+        document.getElementById('lockBox').classList.add('shake');
+        setTimeout(() => { document.getElementById('lockBox').classList.remove('shake'); }, 400);
     }
 }
 
@@ -608,21 +642,14 @@ document.getElementById('keyInput').addEventListener('keypress', function (e) {
     if (e.key === 'Enter') checkKey();
 });
 
-// ==========================================
-// 5. УПРАВЛЕНИЕ АДМИНКОЙ
-// ==========================================
 const urlParams = new URLSearchParams(window.location.search);
-const adminPass = urlParams.get('admin');
-
-if (adminPass === 'admin123') {
-    sessionStorage.setItem('isAdmin', 'true');
-}
+if (urlParams.get('admin') === 'admin123') sessionStorage.setItem('isAdmin', 'true');
 
 if (sessionStorage.getItem('isAdmin') === 'true') {
     document.getElementById('adminBtn').style.display = 'flex';
     document.getElementById('currentKeyDisplay').innerText = correctKey;
     if(document.getElementById('guideLink')) document.getElementById('guideLink').style.display = 'block';
-    if(document.getElementById('guideLinkMobile')) document.getElementById('guideLinkMobile').style.display = 'flex';
+    if(document.getElementById('guideLinkMobile')) document.getElementById('guideLinkMobile').style.display = 'block';
     if(document.getElementById('guideLinkFooter')) document.getElementById('guideLinkFooter').style.display = 'block';
 }
 
@@ -630,85 +657,58 @@ function toggleAdmin() {
     const overlay = document.getElementById('adminOverlay');
     const btn = document.getElementById('adminBtn');
     if (overlay.style.display === 'flex') {
-        overlay.style.display = 'none';
-        btn.classList.remove('active');
-        document.body.classList.remove('lock-scroll');
+        overlay.style.display = 'none'; btn.classList.remove('active'); document.body.classList.remove('lock-scroll');
     } else {
-        overlay.style.display = 'flex';
-        btn.classList.add('active');
-        document.body.classList.add('lock-scroll');
+        overlay.style.display = 'flex'; btn.classList.add('active'); document.body.classList.add('lock-scroll');
     }
 }
 
 function generateNewKey() {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let result = "CUSTOM-";
-    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
-    result += "-";
-    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
-    document.getElementById('newKeyDisplay').value = result;
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; let res = "CUSTOM-";
+    for (let i = 0; i < 4; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+    res += "-";
+    for (let i = 0; i < 4; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+    document.getElementById('newKeyDisplay').value = res;
 }
-
 function copyKeyToClipboard() {
-    const keyInput = document.getElementById('newKeyDisplay');
-    if (!keyInput.value) return alert("Сначала сгенерируй ключ!");
-    navigator.clipboard.writeText(keyInput.value);
-    alert("Ключ скопирован: " + keyInput.value);
+    const k = document.getElementById('newKeyDisplay');
+    if (!k.value) return alert("Сгенерируй ключ!");
+    navigator.clipboard.writeText(k.value); alert("Ключ скопирован: " + k.value);
 }
-
 function toggleMaintenance() {
     isMaintenance = !isMaintenance;
-    const icon = document.getElementById('lockIcon');
-    const title = document.getElementById('lockTitle');
-    const desc = document.getElementById('lockDesc');
-    const inputGroup = document.getElementById('lockInputGroup');
-    const maintBtn = document.getElementById('maintBtn');
-
+    const i = document.getElementById('lockIcon'), t = document.getElementById('lockTitle'), d = document.getElementById('lockDesc'), g = document.getElementById('lockInputGroup'), b = document.getElementById('maintBtn');
     if (isMaintenance) {
-        icon.innerText = "🚧"; title.innerText = "Технические работы"; desc.innerText = "Приносим извинения, сайт временно недоступен.";
-        inputGroup.style.display = 'none'; maintBtn.innerText = "Отключить режим техработ"; maintBtn.classList.add('danger');
+        i.innerText = "🚧"; t.innerText = "Технические работы"; d.innerText = "Сайт временно недоступен.";
+        g.style.display = 'none'; b.innerText = "Отключить режим техработ"; b.classList.add('danger');
         document.getElementById('lockScreen').style.display = 'flex';
     } else {
-        icon.innerText = "🔒"; title.innerText = "Закрытый доступ"; desc.innerText = "Введите ключ для входа на сайт";
-        inputGroup.style.display = 'block'; maintBtn.innerText = "Включить режим техработ"; maintBtn.classList.remove('danger');
+        i.innerText = "🔒"; t.innerText = "Закрытый доступ"; d.innerText = "Введите ключ";
+        g.style.display = 'block'; b.innerText = "Включить режим техработ"; b.classList.remove('danger');
         if (sessionStorage.getItem('siteUnlocked') === 'true') document.getElementById('lockScreen').style.display = 'none';
     }
 }
-
-function showLikes() {
-    let l = localStorage.getItem('packLikes') || "0";
-    alert("❤️ На этом устройстве пакет лайкнули " + l + " раз(а).");
-}
-
-function toggleGhost() {
-    document.body.classList.toggle('ghost-mode');
-}
-
+function showLikes() { alert("❤️ Лайков на устройстве: " + (localStorage.getItem('packLikes') || "0")); }
+function toggleGhost() { document.body.classList.toggle('ghost-mode'); }
 function applyLockText() {
-    const t = document.getElementById('lockTitleInput').value;
-    const d = document.getElementById('lockDescInput').value;
+    const t = document.getElementById('lockTitleInput').value, d = document.getElementById('lockDescInput').value;
     if(t) document.getElementById('lockTitle').innerText = t;
     if(d) document.getElementById('lockDesc').innerText = d;
-    alert("Текст экрана блокировки обновлен!");
+    alert("Текст обновлен!");
 }
-
 function showBanner() {
     const t = document.getElementById('promoBannerInput').value;
-    if(!t) return alert("Введи текст баннера!");
+    if(!t) return alert("Введи текст!");
     document.getElementById('promoText').innerText = t;
     document.getElementById('promoBanner').style.display = 'block';
     document.body.style.paddingTop = '40px';
 }
-function closeBanner() {
-    document.getElementById('promoBanner').style.display = 'none';
-    document.body.style.paddingTop = '0';
-}
-
+function closeBanner() { document.getElementById('promoBanner').style.display = 'none'; document.body.style.paddingTop = '0'; }
 function updateDownloadLink() {
     const l = document.getElementById('newZipLink').value;
     if(!l) return alert("Вставь ссылку!");
     document.getElementById('downloadBtn').href = l;
-    alert("Ссылка на скачивание обновлена (локально)!");
+    alert("Ссылка обновлена!");
 }
 function updateHeroTitle() {
     const t = document.getElementById('newHeroTitle').value;
@@ -718,130 +718,82 @@ function updateHeroTitle() {
 }
 function updateVersionBadge() {
     const t = document.getElementById('newVersionBadge').value;
-    if(!t) return alert("Введи текст плашки!");
+    if(!t) return alert("Введи текст!");
     document.getElementById('versionBadge').innerHTML = '<span></span> ' + t;
-    alert("Плашка версии обновлена!");
+    alert("Плашка обновлена!");
 }
-
 function changeAccent(main, hover) {
     document.documentElement.style.setProperty('--accent', main);
     document.documentElement.style.setProperty('--accent-h', hover);
     document.documentElement.style.setProperty('--glow', main + '66'); 
 }
-
-function exportSettings() {
-    alert("Чтобы сохранить изменения навсегда:\n1. Зайди в код index.html на GitHub.\n2. Найди нужные переменные и замени их вручную.\n3. Нажми Commit changes.");
-}
-
+function exportSettings() { alert("Чтобы сохранить изменения навсегда, меняй код на GitHub."); }
 function copyAdminLink() {
-    const link = window.location.origin + window.location.pathname + '?admin=admin123';
-    navigator.clipboard.writeText(link);
-    alert("Ссылка на админку скопирована:\n" + link);
+    const l = window.location.origin + window.location.pathname + '?admin=admin123';
+    navigator.clipboard.writeText(l); alert("Ссылка скопирована:\n" + l);
 }
-function lockSiteForMe() {
-    sessionStorage.removeItem('siteUnlocked');
-    window.location.reload();
-}
+function lockSiteForMe() { sessionStorage.removeItem('siteUnlocked'); window.location.reload(); }
 
 // ==========================================
-// 6. ЖИВЫЕ ЧАСЫ
+// ЧАСЫ, ПАСХАЛКА, ЛАЙКИ, ЗАГРУЗКА
 // ==========================================
 function updateClock() {
     const now = new Date();
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-    const timeStr = `${hours}:${minutes}:${seconds}`;
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    const dateStr = now.toLocaleDateString(currentLang === 'ru' ? 'ru-RU' : 'en-US', options);
-
+    const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    const d = now.toLocaleDateString(currentLang === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     if(document.getElementById('clockTime')) {
-        document.getElementById('clockTime').innerText = timeStr;
-        document.getElementById('clockDate').innerText = dateStr;
+        document.getElementById('clockTime').innerText = t;
+        document.getElementById('clockDate').innerText = d;
     }
 }
-setInterval(updateClock, 1000);
-updateClock();
+setInterval(updateClock, 1000); updateClock();
 
-// ==========================================
-// 7. ПАСХАЛКА
-// ==========================================
 let logoClicks = 0;
 function logoClick(e) {
-    e.preventDefault();
-    logoClicks++;
-    if (logoClicks >= 5) {
-        document.getElementById('easterEgg').style.display = 'flex';
-        logoClicks = 0;
-    }
+    e.preventDefault(); logoClicks++;
+    if (logoClicks >= 5) { document.getElementById('easterEgg').style.display = 'flex'; logoClicks = 0; }
 }
 
-// ==========================================
-// 8. СИСТЕМА ЛАЙКОВ
-// ==========================================
 let likes = parseInt(localStorage.getItem('packLikes')) || 0;
 let isLiked = localStorage.getItem('isLiked') === 'true';
-
 function updateLikeUI() {
-    const btn = document.getElementById('likeBtn');
-    const count = document.getElementById('likeCount');
-    const icon = document.getElementById('likeIcon');
-    count.innerText = likes;
-    if (isLiked) {
-        btn.classList.add('liked'); icon.innerText = '❤️';
-    } else {
-        btn.classList.remove('liked'); icon.innerText = '🤍';
-    }
+    const b = document.getElementById('likeBtn'), c = document.getElementById('likeCount'), i = document.getElementById('likeIcon');
+    c.innerText = likes;
+    if (isLiked) { b.classList.add('liked'); i.innerText = '❤️'; } 
+    else { b.classList.remove('liked'); i.innerText = '🤍'; }
 }
-
 function toggleLike() {
-    if (isLiked) { likes--; isLiked = false; } 
-    else { likes++; isLiked = true; }
-    localStorage.setItem('packLikes', likes);
-    localStorage.setItem('isLiked', isLiked);
-    updateLikeUI();
+    if (isLiked) { likes--; isLiked = false; } else { likes++; isLiked = true; }
+    localStorage.setItem('packLikes', likes); localStorage.setItem('isLiked', isLiked); updateLikeUI();
 }
 updateLikeUI();
 
-// ==========================================
-// 9. ФЕЙКОВАЯ ЗАГРУЗКА
-// ==========================================
 let downloadInterval;
 function startFakeDownload(e) {
     e.preventDefault();
-    const modal = document.getElementById('downloadModal');
-    const fill = document.getElementById('progressFill');
-    const text = document.getElementById('progressText');
-    const targetLink = document.getElementById('downloadBtn').href;
-
-    modal.style.display = 'flex';
-    let progress = 0;
-    fill.style.width = '0%'; text.innerText = '0%';
-
+    const m = document.getElementById('downloadModal'), f = document.getElementById('progressFill'), t = document.getElementById('progressText'), link = document.getElementById('downloadBtn').href;
+    m.style.display = 'flex'; let p = 0; f.style.width = '0%'; t.innerText = '0%';
     clearInterval(downloadInterval);
     downloadInterval = setInterval(() => {
-        progress += Math.floor(Math.random() * 8) + 2;
-        if (progress > 100) progress = 100;
-        fill.style.width = progress + '%'; text.innerText = progress + '%';
-        if (progress === 100) {
+        p += Math.floor(Math.random() * 8) + 2;
+        if (p > 100) p = 100;
+        f.style.width = p + '%'; t.innerText = p + '%';
+        if (p === 100) {
             clearInterval(downloadInterval);
             setTimeout(() => {
-                modal.style.display = 'none';
-                const tempLink = document.createElement('a');
-                tempLink.href = targetLink; tempLink.download = "";
-                document.body.appendChild(tempLink); tempLink.click(); document.body.removeChild(tempLink);
+                m.style.display = 'none';
+                const a = document.createElement('a'); a.href = link; a.download = "";
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
             }, 500);
         }
     }, 150);
 }
 
 // ==========================================
-// 10. ОБЫЧНЫЕ АНИМАЦИИ И ЗАПУСК
+// АНИМАЦИИ САЙТА
 // ==========================================
 document.addEventListener('DOMContentLoaded',()=>{
-    applyTheme(currentTheme);
-    applyLanguage(currentLang);
-
+    applyTheme(currentTheme); applyLanguage(currentLang);
     document.getElementById('year').textContent=new Date().getFullYear();
     const dot=document.getElementById('cursorDot'),outline=document.getElementById('cursorOutline');
     if(window.matchMedia("(pointer: fine)").matches){
@@ -896,4 +848,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 </body>
-                </html>
+                                                                                                                                                                                                                                                     </html>
