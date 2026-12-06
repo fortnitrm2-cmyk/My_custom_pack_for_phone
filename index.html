@@ -667,7 +667,9 @@ let isMaintenance = false;
 function checkKey() {
     if (isMaintenance) return;
     const inputKey = document.getElementById('keyInput').value;
-    if (inputKey === SETTINGS.userKey) {
+    
+    // Проверяем: либо ключ совпадает с мастер-ключом, либо начинается на LUA-
+    if (inputKey === SETTINGS.userKey || inputKey.startsWith('LUA-')) {
         document.getElementById('lockScreen').style.display = 'none';
         sessionStorage.setItem('siteUnlocked', 'true');
     } else {
