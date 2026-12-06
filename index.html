@@ -664,18 +664,32 @@ function shareSite() {
 
 let isMaintenance = false; 
 
-function checkKey() {
+async function checkKey() {
     if (isMaintenance) return;
     const inputKey = document.getElementById('keyInput').value;
-    
-    // Проверяем: либо ключ совпадает с мастер-ключом, либо начинается на LUA-
-    if (inputKey === SETTINGS.userKey || inputKey.startsWith('LUA-')) {
-        document.getElementById('lockScreen').style.display = 'none';
-        sessionStorage.setItem('siteUnlocked', 'true');
-    } else {
-        document.getElementById('errorMsg').style.display = 'block';
-        document.getElementById('lockBox').classList.add('shake');
-        setTimeout(() => { document.getElementById('lockBox').classList.remove('shake'); }, 400);
+    if (!inputKey) return;
+
+    // ТВОИ ДАННЫЕ ИЗ LUAPROTECT
+    const LUAPROTECT_USER = "Custompackofficial"; 
+    const LUAPROTECT_SCRIPT_ID = "5doTIj9UEHDg3054"; 
+    const HWID = "web-browser-site"; // Фиктивный HWID для браузера
+
+    try {
+        const response = await fetch(`https://api.luaprotect.dev/v1/public/validate-key?user=${LUAPROTECT_USER}&scriptId=${LUAPROTECT_SCRIPT_ID}&key=${inputKey}&hwid=${HWID}`);
+        const data = await response.json();
+
+        // Если ключ верный (или это твой мастер-ключ 1488) — пускаем
+        if (data.valid === true || inputKey === SETTINGS.userKey) {
+            document.getElementById('lockScreen').style.display = 'none';
+            sessionStorage.setItem('siteUnlocked', 'true');
+        } else {
+            document.getElementById('errorMsg').style.display = 'block';
+            document.getElementById('lockBox').classList.add('shake');
+            setTimeout(() => { document.getElementById('lockBox').classList.remove('shake'); }, 400);
+        }
+    } catch (error) {
+        console.error("Ошибка проверки:", error);
+        alert("Не удалось связаться с сервером. Попробуйте позже.");
     }
 }
 
