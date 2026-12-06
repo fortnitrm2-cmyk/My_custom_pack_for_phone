@@ -9,21 +9,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg-main:#0d1117;--bg-sec:#161b22;--bg-tert:#21262d;--border:#30363d;--border-h:#8b949e;--text-pr:#c9d1d9;--text-sec:#8b949e;--text-w:#fff;--accent:#8957e5;--accent-h:#a371f7;--glow:rgba(137,87,229,0.4);--success:#238636;--font:'Poppins',sans-serif;--trans:0.2s ease}
+
+/* --- СВЕТЛАЯ ТЕМА --- */
+body.light-mode {
+    --bg-main: #f6f8fa;
+    --bg-sec: #ffffff;
+    --bg-tert: #eaeef2;
+    --border: #d0d7de;
+    --border-h: #8c959f;
+    --text-pr: #24292f;
+    --text-sec: #57606a;
+    --text-w: #000000;
+}
+body.light-mode .gradient-text {
+    background: linear-gradient(90deg, #7f00ff, #0077ff, #7f00ff);
+    -webkit-background-clip: text;
+}
+body.light-mode .lock-box, body.light-mode .admin-window { box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+/* -------------------- */
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg-main);color:var(--text-pr);font-family:var(--font);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:opacity 0.3s}
+body{background:var(--bg-main);color:var(--text-pr);font-family:var(--font);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background 0.3s, color 0.3s}
 body.lock-scroll{overflow:hidden}
 body.ghost-mode *{opacity:0.2!important;transition:0.3s}
-body.ghost-mode img, body.ghost-mode .logo-text{opacity:1!important} /* Оставляем видимым самое главное */
+body.ghost-mode img, body.ghost-mode .logo-text{opacity:1!important}
 
 /* --- ЖИВЫЕ ЧАСЫ --- */
-.clock-widget{background:var(--bg-sec);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;margin-top:20px;box-shadow:0 5px 15px rgba(0,0,0,0.2)}
+.clock-widget{background:var(--bg-sec);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;margin-top:20px;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
 .clock-time{font-size:42px;font-weight:800;color:var(--text-w);letter-spacing:2px;font-family:monospace;text-shadow:0 0 10px var(--glow)}
 .clock-date{font-size:14px;color:var(--text-sec);text-transform:uppercase;letter-spacing:1px;margin-top:5px}
 
 /* --- ПРОГРЕСС ЗАГРУЗКИ --- */
-.download-modal{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(13,17,23,0.9);backdrop-filter:blur(10px);z-index:99999;display:none;justify-content:center;align-items:center;padding:20px}
-.dl-box{background:var(--bg-sec);border:1px solid var(--accent);padding:30px;border-radius:16px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.8);animation:fadeInUp 0.3s}
+.download-modal{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(13,17,23,0.8);backdrop-filter:blur(10px);z-index:99999;display:none;justify-content:center;align-items:center;padding:20px}
+body.light-mode .download-modal{background:rgba(255,255,255,0.8)}
+.dl-box{background:var(--bg-sec);border:1px solid var(--accent);padding:30px;border-radius:16px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5);animation:fadeInUp 0.3s}
 .dl-box h3{color:var(--text-w);margin-bottom:20px}
 .progress-bar-bg{width:100%;height:12px;background:var(--bg-tert);border-radius:10px;overflow:hidden;margin-bottom:10px}
 .progress-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#00d2ff);transition:width 0.1s;box-shadow:0 0 10px var(--accent)}
@@ -38,31 +58,43 @@ body.ghost-mode img, body.ghost-mode .logo-text{opacity:1!important} /* Оста
 
 /* --- ПАСХАЛКА --- */
 .easter-egg{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(13,17,23,0.95);backdrop-filter:blur(15px);z-index:999999;display:none;justify-content:center;align-items:center;padding:20px;text-align:center}
+body.light-mode .easter-egg{background:rgba(255,255,255,0.95)}
 .egg-box{background:var(--bg-sec);border:2px solid #f85149;padding:40px;border-radius:20px;max-width:450px;animation:fadeInDown 0.5s}
 .egg-box h2{color:#f85149;font-size:28px;margin-bottom:15px;font-weight:800}
 .egg-box p{color:var(--text-pr);font-size:16px;line-height:1.6;margin-bottom:20px}
 
-/* --- ОСТАЛЬНОЕ (Стили экрана, админки, сайта) --- */
-#promoBanner{display:none;background:var(--accent);color:var(--text-w);text-align:center;padding:10px;font-size:14px;font-weight:600;position:relative;z-index:10001}
-#promoBanner button{background:none;border:none;color:var(--text-w);font-size:18px;cursor:pointer;position:absolute;right:15px;top:50%;transform:translateY(-50%)}
+/* --- МОДАЛКА QR --- */
+#qrModal{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(13,17,23,0.8);backdrop-filter:blur(10px);z-index:99999;display:none;justify-content:center;align-items:center;padding:20px}
+body.light-mode #qrModal{background:rgba(255,255,255,0.8)}
+.qr-box{background:var(--bg-sec);border:1px solid var(--border);padding:30px;border-radius:16px;text-align:center;max-width:350px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.5);animation:fadeInUp 0.3s}
+.qr-box h3{color:var(--text-w);margin-bottom:20px}
+.qr-img{width:200px;height:200px;margin-bottom:20px;border-radius:8px;border:1px solid var(--border)}
+.qr-box p{color:var(--text-sec);font-size:13px;margin-bottom:20px}
+
+/* --- ОСТАЛЬНОЕ --- */
+#promoBanner{display:none;background:var(--accent);color:#fff;text-align:center;padding:10px;font-size:14px;font-weight:600;position:relative;z-index:10001}
+#promoBanner button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer;position:absolute;right:15px;top:50%;transform:translateY(-50%)}
 .lock-screen{position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--bg-main);z-index:99999;display:flex;justify-content:center;align-items:center;padding:20px}
-.lock-box{background:var(--bg-sec);border:1px solid var(--border);padding:40px 30px;border-radius:16px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.5);animation:fadeInDown .5s ease}
+.lock-box{background:var(--bg-sec);border:1px solid var(--border);padding:40px 30px;border-radius:16px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.2);animation:fadeInDown .5s ease}
 .lock-icon{font-size:40px;margin-bottom:15px}
 .lock-box h2{font-size:24px;color:var(--text-w);margin-bottom:10px}
 .lock-box p{color:var(--text-sec);font-size:14px;margin-bottom:25px}
 .lock-input{width:100%;padding:14px;background:var(--bg-main);border:1px solid var(--border);border-radius:8px;color:var(--text-w);font-family:var(--font);font-size:16px;outline:none;transition:var(--trans);margin-bottom:15px;text-align:center;letter-spacing:2px}
 .lock-input:focus{border-color:var(--accent);box-shadow:0 0 10px var(--glow)}
-.lock-btn{width:100%;padding:14px;background:var(--accent);color:var(--text-w);border:none;border-radius:8px;font-family:var(--font);font-size:16px;font-weight:600;cursor:pointer;transition:var(--trans);box-shadow:0 4px 20px var(--glow)}
+.lock-btn{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:16px;font-weight:600;cursor:pointer;transition:var(--trans);box-shadow:0 4px 20px var(--glow)}
 .lock-btn:hover{background:var(--accent-h);transform:translateY(-2px)}
 .error-msg{color:#f85149;font-size:13px;margin-top:15px;display:none;font-weight:600}
 .shake{animation:shake 0.4s ease-in-out}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+/* Панель админа и шапка */
 #adminBtn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;background:var(--accent);border-radius:50%;display:none;justify-content:center;align-items:center;font-size:24px;cursor:pointer;z-index:10005;box-shadow:0 4px 20px var(--glow);transition:transform 0.4s ease}
 #adminBtn:hover{transform:scale(1.1) rotate(180deg)}
 #adminBtn.active{animation:spin 3s linear infinite;transform:scale(1.1)}
 @keyframes spin{100%{transform:rotate(360deg)}}
 #adminOverlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(13,17,23,0.6);backdrop-filter:blur(12px);z-index:10000;display:none;justify-content:center;align-items:center;padding:20px}
-.admin-window{background:var(--bg-sec);border:1px solid var(--accent);border-radius:16px;padding:25px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.9);animation:fadeInUp 0.3s ease;position:relative}
+body.light-mode #adminOverlay{background:rgba(255,255,255,0.6)}
+.admin-window{background:var(--bg-sec);border:1px solid var(--accent);border-radius:16px;padding:25px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:fadeInUp 0.3s ease;position:relative}
 .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:15px;position:sticky;top:0;background:var(--bg-sec);z-index:10}
 .admin-header h3{color:var(--text-w);font-size:20px;display:flex;align-items:center;gap:10px}
 .close-admin{background:none;border:none;color:var(--text-sec);font-size:28px;cursor:pointer;transition:var(--trans)}
@@ -79,37 +111,41 @@ body.ghost-mode img, body.ghost-mode .logo-text{opacity:1!important} /* Оста
 .color-picker{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
 .color-dot{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:var(--trans)}
 .color-dot:hover{transform:scale(1.2);border-color:#fff}
-.color-dot.purple{background:#8957e5}
-.color-dot.green{background:#238636}
-.color-dot.gold{background:#e3b341}
-.color-dot.blue{background:#58a6ff}
+.color-dot.purple{background:#8957e5}.color-dot.green{background:#238636}.color-dot.gold{background:#e3b341}.color-dot.blue{background:#58a6ff}
+
 ::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-track{background:var(--bg-main)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 .cursor-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s;box-shadow:0 0 10px var(--glow)}
 .cursor-outline{width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .1s ease-out,width .2s,height .2s;opacity:.5}
 .scroll-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--accent),var(--text-w));z-index:10000;transition:width .1s;box-shadow:0 0 10px var(--glow)}
-header{position:fixed;top:0;left:0;width:100%;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(13,17,23,.8);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:var(--trans)}
+header{position:fixed;top:0;left:0;width:100%;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(13,17,23,.8);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:var(--trans)}
+body.light-mode header{background:rgba(246,248,250,.8)}
 header.scrolled{border-bottom:1px solid var(--border);background:rgba(13,17,23,.95)}
+body.light-mode header.scrolled{background:rgba(246,248,250,.95)}
 .logo-container{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
 .logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),#00d2ff);border-radius:8px;display:flex;justify-content:center;align-items:center;font-weight:800;color:#fff;font-size:18px}
 .logo-text{font-size:20px;font-weight:700;color:var(--text-w)}
-.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links{display:flex;gap:20px;align-items:center}
 .nav-links a{color:var(--text-sec);text-decoration:none;font-size:15px;font-weight:500;transition:var(--trans)}
 .nav-links a:hover{color:var(--text-w)}
+.header-icons{display:flex;gap:10px;align-items:center;margin-left:10px}
+.icon-btn{background:var(--bg-tert);border:1px solid var(--border);color:var(--text-pr);width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;justify-content:center;align-items:center;font-size:18px;transition:var(--trans)}
+.icon-btn:hover{background:var(--border);color:var(--text-w);transform:scale(1.05)}
 .btn-github{background:var(--bg-tert);border:1px solid var(--border);padding:8px 16px;border-radius:6px;color:var(--text-w)!important;display:flex;align-items:center;gap:8px}
 .btn-github:hover{background:var(--border)}
 .btn-mobile{display:none}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(137,87,229,.15) 0%,transparent 60%);border-radius:50%;z-index:-1;pointer-events:none}
+body.light-mode .hero::before{background:radial-gradient(circle,rgba(137,87,229,.08) 0%,transparent 60%)}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(137,87,229,.1);border:1px solid var(--accent);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:600;color:var(--text-w);margin-bottom:30px;animation:fadeInDown .8s ease}
 .badge span{width:8px;height:8px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
 h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.1;letter-spacing:-2px;color:var(--text-w);margin-bottom:24px;animation:fadeInUp .8s ease .2s backwards}
 .gradient-text{background:linear-gradient(90deg,#a371f7,#58a6ff,#a371f7);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradientShift 4s linear infinite}
 .hero-desc{font-size:clamp(16px,2vw,20px);color:var(--text-sec);max-width:650px;margin-bottom:40px;animation:fadeInUp .8s ease .4s backwards}
-.hero-actions{display:flex;gap:20px;animation:fadeInUp .8s ease .6s backwards;flex-wrap:wrap;justify-content:center;align-items:center}
+.hero-actions{display:flex;gap:15px;animation:fadeInUp .8s ease .6s backwards;flex-wrap:wrap;justify-content:center;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;transition:var(--trans);cursor:pointer;border:1px solid transparent}
-.btn-primary{background:var(--accent);color:var(--text-w);box-shadow:0 4px 20px var(--glow)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 20px var(--glow)}
 .btn-primary:hover{background:var(--accent-h);transform:translateY(-2px)}
 .btn-secondary{background:var(--bg-sec);color:var(--text-w);border-color:var(--border)}
 .btn-secondary:hover{background:var(--bg-tert);transform:translateY(-2px)}
@@ -125,7 +161,7 @@ h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.1;letter-spacing
 .grid-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .card{background:var(--bg-sec);border:1px solid var(--border);border-radius:16px;padding:40px 30px;transition:transform .4s,border-color .2s;position:relative;overflow:hidden;opacity:0;transform:translateY(40px)}
 .card.visible{opacity:1;transform:translateY(0)}
-.card:hover{border-color:var(--accent);box-shadow:0 10px 40px rgba(0,0,0,.4);transform:translateY(-5px) scale(1.01)}
+.card:hover{border-color:var(--accent);box-shadow:0 10px 40px rgba(0,0,0,.1);transform:translateY(-5px) scale(1.01)}
 .card-icon{width:60px;height:60px;background:rgba(137,87,229,.1);border-radius:12px;display:flex;justify-content:center;align-items:center;font-size:30px;margin-bottom:25px;border:1px solid rgba(137,87,229,.2)}
 .card h3{font-size:22px;color:var(--text-w);margin-bottom:15px;font-weight:600}
 .card p{color:var(--text-sec);font-size:15px;line-height:1.7}
@@ -140,7 +176,7 @@ h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.1;letter-spacing
 .step:last-child{margin-bottom:0}
 .step:not(:last-child)::after{content:'';position:absolute;top:50px;left:24px;width:2px;height:calc(100% + 40px);background:var(--border);z-index:1}
 .step-number{width:50px;height:50px;background:var(--bg-tert);border:2px solid var(--border);border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:20px;font-weight:700;color:var(--text-w);flex-shrink:0;position:relative;z-index:2;transition:var(--trans)}
-.step:hover .step-number{border-color:var(--accent);background:var(--accent)}
+.step:hover .step-number{border-color:var(--accent);background:var(--accent);color:#fff}
 .step-content{background:var(--bg-main);border:1px solid var(--border);padding:25px;border-radius:12px;flex-grow:1}
 .step-content h4{color:var(--text-w);font-size:18px;margin-bottom:10px}
 .step-content p{color:var(--text-sec);font-size:15px}
@@ -164,10 +200,13 @@ footer{background:var(--bg-main);border-top:1px solid var(--border);padding:60px
 @keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(35,134,54,.7)}70%{transform:scale(1);box-shadow:0 0 0 10px rgba(35,134,54,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(35,134,54,0)}}
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
 @media(max-width:768px){
-header{padding:15px 5%}
+header{padding:10px 3%}
 .nav-links{display:none}
-.btn-mobile{display:inline-flex;align-items:center;justify-content:center;background:var(--bg-tert);border:1px solid var(--border);padding:8px 16px;border-radius:6px;color:var(--text-w);text-decoration:none;font-size:14px;font-weight:600;transition:var(--trans)}
+.btn-mobile{display:inline-flex;align-items:center;justify-content:center;background:var(--bg-tert);border:1px solid var(--border);padding:6px 12px;border-radius:6px;color:var(--text-w);text-decoration:none;font-size:13px;font-weight:600;transition:var(--trans)}
+.header-icons{gap:5px;margin-left:5px}
+.icon-btn{width:32px;height:32px;font-size:16px}
 h1{font-size:38px}
 .hero-actions{flex-direction:column;width:100%}
 .btn{width:100%}
@@ -183,19 +222,29 @@ h1{font-size:38px}
 </head>
 <body>
 
+<!-- МОДАЛКА QR -->
+<div id="qrModal">
+    <div class="qr-box">
+        <h3 data-i18n="qr_title">📱 Открыть на телефоне</h3>
+        <img id="qrImg" class="qr-img" src="" alt="QR Code">
+        <p data-i18n="qr_desc">Наведи камеру телефона, чтобы открыть сайт.</p>
+        <button class="btn btn-primary" onclick="document.getElementById('qrModal').style.display='none'" data-i18n="qr_btn">Закрыть</button>
+    </div>
+</div>
+
 <!-- ПАСХАЛКА -->
 <div class="easter-egg" id="easterEgg">
     <div class="egg-box">
-        <h2>🕵️ Детектив уже мертв 2</h2>
-        <p>Ты нашел секретную папку. Внутри архива тебя ждет нечто особенное. Ищи внимательнее...</p>
-        <button class="btn btn-primary" onclick="document.getElementById('easterEgg').style.display='none'">Закрыть</button>
+        <h2 data-i18n="egg_title">🕵️ Детектив уже мертв 2</h2>
+        <p data-i18n="egg_desc">Ты нашел секретную папку. Внутри архива тебя ждет нечто особенное. Ищи внимательнее...</p>
+        <button class="btn btn-primary" onclick="document.getElementById('easterEgg').style.display='none'" data-i18n="egg_btn">Закрыть</button>
     </div>
 </div>
 
 <!-- ОКНО ЗАГРУЗКИ -->
 <div class="download-modal" id="downloadModal">
     <div class="dl-box">
-        <h3>📦 Скачивание пакета...</h3>
+        <h3 data-i18n="dl_title">📦 Скачивание пакета...</h3>
         <div class="progress-bar-bg">
             <div class="progress-bar-fill" id="progressFill"></div>
         </div>
@@ -212,12 +261,12 @@ h1{font-size:38px}
 <div id="lockScreen" class="lock-screen">
     <div class="lock-box" id="lockBox">
         <div class="lock-icon" id="lockIcon">🔒</div>
-        <h2 id="lockTitle">Закрытый доступ</h2>
-        <p id="lockDesc">Введите ключ для входа на сайт</p>
+        <h2 id="lockTitle" data-i18n="lock_title">Закрытый доступ</h2>
+        <p id="lockDesc" data-i18n="lock_desc">Введите ключ для входа на сайт</p>
         <div id="lockInputGroup">
-            <input type="password" id="keyInput" class="lock-input" placeholder="Ваш ключ...">
-            <button class="lock-btn" onclick="checkKey()">Войти</button>
-            <p id="errorMsg" class="error-msg">Неверный ключ! Попробуйте еще раз.</p>
+            <input type="password" id="keyInput" class="lock-input" data-i18n="lock_placeholder" placeholder="Ваш ключ...">
+            <button class="lock-btn" onclick="checkKey()" data-i18n="lock_btn">Войти</button>
+            <p id="errorMsg" class="error-msg" data-i18n="lock_error">Неверный ключ! Попробуйте еще раз.</p>
         </div>
     </div>
 </div>
@@ -251,7 +300,11 @@ h1{font-size:38px}
         <div class="admin-section">
             <h4>👻 Режим призрака</h4>
             <button class="admin-btn" onclick="toggleGhost()">Включить/Выключить призрак</button>
-            <div class="admin-info" style="margin-top:5px;">Делает сайт полупрозрачным для просмотра структуры.</div>
+        </div>
+
+        <div class="admin-section">
+            <h4>⚙️ Сброс настроек</h4>
+            <button class="admin-btn danger" onclick="resetUserPrefs()">Сбросить язык и тему</button>
         </div>
 
         <div class="admin-section">
@@ -300,12 +353,16 @@ h1{font-size:38px}
 <div class="cursor-outline" id="cursorOutline"></div>
 
 <header id="header">
-<!-- Пасхалка привязана к клику на логотип -->
 <a href="#" class="logo-container" onclick="logoClick(event)">
     <div class="logo-icon">C</div><div class="logo-text">CustomPack</div>
 </a>
+<div class="header-icons">
+    <button class="icon-btn" onclick="toggleLang()" id="langBtn">🌐</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <button class="icon-btn" onclick="shareSite()" title="Поделиться сайтом">📤</button> <!-- НОВАЯ КНОПКА ПОДЕЛИТЬСЯ -->
+    <button class="icon-btn" onclick="showQRCode()" id="qrBtn">📱</button>
+</div>
 <a href="versions.html" class="btn-mobile">Версии</a>
-<a href="guide.html" id="guideLinkMobile" class="btn-mobile" style="display: none; margin-left: 10px;">Гайд</a>
 <div class="nav-links">
 <a href="versions.html">Версии</a>
 <a href="guide.html" id="guideLink" style="display: none;">Гайд</a>
@@ -317,28 +374,26 @@ h1{font-size:38px}
 </header>
 
 <section class="hero">
-<div class="badge" id="versionBadge"><span></span> Обновление v1.2 доступно</div>
-<h1 id="mainTitle">Твой смартфон.<br><span class="gradient-text">Твои правила.</span></h1>
-<p class="hero-desc">Максимальная кастомизация твоего устройства. Уникальные темы, стильные виджеты и приложения в одном премиум-пакете.</p>
+<div class="badge" id="versionBadge"><span></span> <span data-i18n="badge_text">Обновление v1.2 доступно</span></div>
+<h1 id="mainTitle"><span data-i18n="hero_title_1">Твой смартфон.</span><br><span class="gradient-text" data-i18n="hero_title_2">Твои правила.</span></h1>
+<p class="hero-desc" data-i18n="hero_desc">Максимальная кастомизация твоего устройства. Уникальные темы, стильные виджеты и приложения в одном премиум-пакете.</p>
 <div class="hero-actions">
-<!-- Вызываем фейковую загрузку -->
-<a href="#" id="downloadBtn" class="btn btn-primary" onclick="startFakeDownload(event)">Скачать пакет (ZIP)</a>
-<a href="#features" class="btn btn-secondary">Посмотреть содержимое</a>
+<a href="#" id="downloadBtn" class="btn btn-primary" onclick="startFakeDownload(event)" data-i18n="btn_download">Скачать пакет (ZIP)</a>
+<a href="#features" class="btn btn-secondary" data-i18n="btn_see">Посмотреть содержимое</a>
 </div>
 
 <div class="like-container">
     <button class="like-btn" id="likeBtn" onclick="toggleLike()">
-        <span id="likeIcon">🤍</span> Нравится: <span class="like-count" id="likeCount">0</span>
+        <span id="likeIcon">🤍</span> <span data-i18n="like_text">Нравится</span>: <span class="like-count" id="likeCount">0</span>
     </button>
 </div>
 
 <div class="stats-container">
-<div class="stat-item"><span class="stat-number counter" data-target="6">0</span><span class="stat-label">Уникальных тем</span></div>
-<div class="stat-item"><span class="stat-number counter" data-target="2">0</span><span class="stat-label">Утилиты и виджеты</span></div>
-<div class="stat-item"><span class="stat-number counter" data-target="100">0</span><span class="stat-label">% Бесплатно</span></div>
+<div class="stat-item"><span class="stat-number counter" data-target="6">0</span><span class="stat-label" data-i18n="stat_1">Уникальных тем</span></div>
+<div class="stat-item"><span class="stat-number counter" data-target="2">0</span><span class="stat-label" data-i18n="stat_2">Утилиты и виджеты</span></div>
+<div class="stat-item"><span class="stat-number counter" data-target="100">0</span><span class="stat-label" data-i18n="stat_3">% Бесплатно</span></div>
 </div>
 
-<!-- ЖИВЫЕ ЧАСЫ (Виджет) -->
 <div class="clock-widget">
     <div class="clock-time" id="clockTime">00:00:00</div>
     <div class="clock-date" id="clockDate">Загрузка...</div>
@@ -346,46 +401,46 @@ h1{font-size:38px}
 </section>
 
 <section class="features-section" id="features">
-<div class="section-header"><h2>Что внутри архива?</h2><p>Всё необходимое для мгновенного преображения интерфейса.</p></div>
+<div class="section-header"><h2 data-i18n="feat_title">Что внутри архива?</h2><p data-i18n="feat_desc">Всё необходимое для мгновенного преображения интерфейса.</p></div>
 <div class="grid-layout">
 <div class="card">
 <div class="card-icon">🎨</div>
-<h3>4 темы с обычными цветами</h3>
-<p>Строгие и минималистичные решения. В комплекте: виджеты и обои. В будущем обновляется.</p>
+<h3 data-i18n="feat_1_title">4 темы с обычными цветами</h3>
+<p data-i18n="feat_1_desc">Строгие и минималистичные решения. В комплекте: виджеты и обои. В будущем обновляется.</p>
 <ul class="card-list"><li>Black (AMOLED)</li><li>Black-White</li><li>Blue (Neon)</li><li>Red (Crimson)</li></ul>
 </div>
 <div class="card">
 <div class="card-icon">⚔️</div>
-<h3>2 аниме-стиля</h3>
-<p>Для тех, кто хочет выделиться. В комплекте: виджеты, обои и <span class="highlight">эксклюзивные баннеры</span>. В будущем обновляется.</p>
+<h3 data-i18n="feat_2_title">2 аниме-стиля</h3>
+<p data-i18n="feat_2_desc">Для тех, кто хочет выделиться. В комплекте: виджеты, обои и эксклюзивные баннеры. В будущем обновляется.</p>
 <ul class="card-list"><li>Jujutsu Kaisen (JJK)</li><li>Детектив уже мертв 2</li></ul>
 </div>
 <div class="card">
 <div class="card-icon">🧩</div>
-<h3>Утилита для виджетов</h3>
-<p>Инструменты для тонкой настройки рабочего стола и вывода полезной информации.</p>
+<h3 data-i18n="feat_3_title">Утилита для виджетов</h3>
+<p data-i18n="feat_3_desc">Инструменты для тонкой настройки рабочего стола и вывода полезной информации.</p>
 <ul class="card-list"><li>Приложение для виджетов</li><li>Виджет с большими часами</li></ul>
 </div>
 </div>
 </section>
 
 <section class="steps-section" id="install">
-<div class="section-header" style="margin-bottom:40px"><h2>Как это установить?</h2><p>Процесс занимает не более 2-х минут.</p></div>
+<div class="section-header" style="margin-bottom:40px"><h2 data-i18n="step_title">Как это установить?</h2><p data-i18n="step_desc">Процесс занимает не более 2-х минут.</p></div>
 <div class="steps-container">
-<div class="step"><div class="step-number">1</div><div class="step-content"><h4>Скачайте архив</h4><p>Нажмите на кнопку скачивания выше. Дождитесь окончания загрузки ZIP-файла на ваш телефон.</p></div></div>
-<div class="step"><div class="step-number">2</div><div class="step-content"><h4>Распакуйте файлы</h4><p>Используйте любой файловый менеджер (например, ZArchiver), чтобы извлечь папки с темами.</p></div></div>
-<div class="step"><div class="step-number">3</div><div class="step-content"><h4>Примените настройки</h4><p>Установите APK-файлы и выберите нужные темы в настройках вашего лаунчера или системы.</p></div></div>
+<div class="step"><div class="step-number">1</div><div class="step-content"><h4 data-i18n="step_1_t">Скачайте архив</h4><p data-i18n="step_1_d">Нажмите на кнопку скачивания выше. Дождитесь окончания загрузки ZIP-файла на ваш телефон.</p></div></div>
+<div class="step"><div class="step-number">2</div><div class="step-content"><h4 data-i18n="step_2_t">Распакуйте файлы</h4><p data-i18n="step_2_d">Используйте любой файловый менеджер (например, ZArchiver), чтобы извлечь папки с темами.</p></div></div>
+<div class="step"><div class="step-number">3</div><div class="step-content"><h4 data-i18n="step_3_t">Примените настройки</h4><p data-i18n="step_3_d">Установите APK-файлы и выберите нужные темы в настройках вашего лаунчера или системы.</p></div></div>
 </div>
 </section>
 
 <section class="faq-section" id="faq">
-<div class="section-header" style="margin-bottom:40px"><h2>Частые вопросы</h2></div>
-<div class="faq-item"><div class="faq-question">Безопасно ли это?<span class="faq-icon">+</span></div><div class="faq-answer">Да, архив содержит только графические ресурсы и стандартные приложения. Никаких вредоносных скриптов.</div></div>
+<div class="section-header" style="margin-bottom:40px"><h2 data-i18n="faq_title">Частые вопросы</h2></div>
+<div class="faq-item"><div class="faq-question"><span data-i18n="faq_1_q">Безопасно ли это?</span><span class="faq-icon">+</span></div><div class="faq-answer" data-i18n="faq_1_a">Да, архив содержит только графические ресурсы и стандартные приложения. Никаких вредоносных скриптов.</div></div>
 <div class="faq-item">
-<div class="faq-question">Подойдет ли это для моего телефона?<span class="faq-icon">+</span></div>
-<div class="faq-answer">Да, подойдет. В архиве представлены фото, разделенные по папкам: «widget», «wallpaper», а в аниме-стиле еще и «banner». Просто нужно установить утилиту, поставить виджет, нажать на него и настроить: «создать новый» или «импортировать». Было проверено на телефоне «Redmi A5» — всё работает прекрасно.</div>
+<div class="faq-question"><span data-i18n="faq_2_q">Подойдет ли это для моего телефона?</span><span class="faq-icon">+</span></div>
+<div class="faq-answer" data-i18n="faq_2_a">Да, подойдет. В архиве представлены фото, разделенные по папкам: «widget», «wallpaper», а в аниме-стиле еще и «banner». Просто нужно установить утилиту, поставить виджет, нажать на него и настроить: «создать новый» или «импортировать». Было проверено на телефоне «Redmi A5» — всё работает прекрасно.</div>
 </div>
-<div class="faq-item"><div class="faq-question">Куда выкладываются обновления?<span class="faq-icon">+</span></div><div class="faq-answer">Все обновления публикуются в разделе Releases на нашем GitHub репозитории и на странице "Версии".</div></div>
+<div class="faq-item"><div class="faq-question"><span data-i18n="faq_3_q">Куда выкладываются обновления?</span><span class="faq-icon">+</span></div><div class="faq-answer" data-i18n="faq_3_a">Все обновления публикуются в разделе Releases на нашем GitHub репозитории и на странице "Версии".</div></div>
 </section>
 
 <footer>
@@ -393,12 +448,137 @@ h1{font-size:38px}
 <div class="footer-logo">CustomPack</div>
 <div class="footer-links"><a href="https://github.com/fortnitrm2-cmyk/My_custom_pack_for_phone">GitHub</a><a href="versions.html">Версии</a><a href="guide.html" id="guideLinkFooter" style="display: none;">Гайд</a><a href="#features">Темы</a><a href="#install">Установка</a></div>
 </div>
-<div class="copyright">&copy; <span id="year"></span> Custom Phone Pack. Сделано с душой.</div>
+<div class="copyright">&copy; <span id="year"></span> Custom Phone Pack. <span data-i18n="footer_text">Сделано с душой.</span></div>
 </footer>
 
 <script>
 // ==========================================
-// 1. БЛОКИРОВКА САЙТА И КЛЮЧИ
+// 1. ЯЗЫКИ И СЛОВАРЬ (RU / EN)
+// ==========================================
+const translations = {
+    ru: {
+        hero_title_1: "Твой смартфон.", hero_title_2: "Твои правила.", hero_desc: "Максимальная кастомизация твоего устройства. Уникальные темы, стильные виджеты и приложения в одном премиум-пакете.",
+        btn_download: "Скачать пакет (ZIP)", btn_see: "Посмотреть содержимое", like_text: "Нравится",
+        stat_1: "Уникальных тем", stat_2: "Утилиты и виджеты", stat_3: "% Бесплатно",
+        feat_title: "Что внутри архива?", feat_desc: "Всё необходимое для мгновенного преображения интерфейса.",
+        feat_1_title: "4 темы с обычными цветами", feat_1_desc: "Строгие и минималистичные решения. В комплекте: виджеты и обои. В будущем обновляется.",
+        feat_2_title: "2 аниме-стиля", feat_2_desc: "Для тех, кто хочет выделиться. В комплекте: виджеты, обои и эксклюзивные баннеры. В будущем обновляется.",
+        feat_3_title: "Утилита для виджетов", feat_3_desc: "Инструменты для тонкой настройки рабочего стола и вывода полезной информации.",
+        step_title: "Как это установить?", step_desc: "Процесс занимает не более 2-х минут.",
+        step_1_t: "Скачайте архив", step_1_d: "Нажмите на кнопку скачивания выше. Дождитесь окончания загрузки ZIP-файла на ваш телефон.",
+        step_2_t: "Распакуйте файлы", step_2_d: "Используйте любой файловый менеджер (например, ZArchiver), чтобы извлечь папки с темами.",
+        step_3_t: "Примените настройки", step_3_d: "Установите APK-файлы и выберите нужные темы в настройках вашего лаунчера или системы.",
+        faq_title: "Частые вопросы", faq_1_q: "Безопасно ли это?", faq_1_a: "Да, архив содержит только графические ресурсы и стандартные приложения. Никаких вредоносных скриптов.",
+        faq_2_q: "Подойдет ли это для моего телефона?", faq_2_a: "Да, подойдет. В архиве представлены фото, разделенные по папкам: «widget», «wallpaper», а в аниме-стиле еще и «banner». Просто нужно установить утилиту, поставить виджет, нажать на него и настроить: «создать новый» или «импортировать». Было проверено на телефоне «Redmi A5» — всё работает прекрасно.",
+        faq_3_q: "Куда выкладываются обновления?", faq_3_a: "Все обновления публикуются в разделе Releases на нашем GitHub репозитории и на странице \"Версии\".",
+        footer_text: "Сделано с душой.", badge_text: "Обновление v1.2 доступно",
+        qr_title: "📱 Открыть на телефоне", qr_desc: "Наведи камеру телефона, чтобы открыть сайт.", qr_btn: "Закрыть",
+        egg_title: "🕵️ Детектив уже мертв 2", egg_desc: "Ты нашел секретную папку. Внутри архива тебя ждет нечто особенное. Ищи внимательнее...", egg_btn: "Закрыть",
+        dl_title: "📦 Скачивание пакета...", lock_title: "Закрытый доступ", lock_desc: "Введите ключ для входа на сайт", lock_placeholder: "Ваш ключ...", lock_btn: "Войти", lock_error: "Неверный ключ! Попробуйте еще раз."
+    },
+    en: {
+        hero_title_1: "Your phone.", hero_title_2: "Your rules.", hero_desc: "Maximum customization of your device. Unique themes, stylish widgets and apps in one premium pack.",
+        btn_download: "Download Pack (ZIP)", btn_see: "See Contents", like_text: "Like",
+        stat_1: "Unique Themes", stat_2: "Utils & Widgets", stat_3: "% Free",
+        feat_title: "What's inside?", feat_desc: "Everything you need to instantly transform your interface.",
+        feat_1_title: "4 Classic Themes", feat_1_desc: "Strict and minimalist solutions. Includes: widgets and wallpapers. Updated in the future.",
+        feat_2_title: "2 Anime Styles", feat_2_desc: "For those who want to stand out. Includes: widgets, wallpapers and exclusive banners. Updated in the future.",
+        feat_3_title: "Widget Utility", feat_3_desc: "Tools for fine-tuning your desktop and displaying useful info.",
+        step_title: "How to install?", step_desc: "Takes no more than 2 minutes.",
+        step_1_t: "Download archive", step_1_d: "Click the download button above. Wait for the ZIP file to finish downloading.",
+        step_2_t: "Unpack files", step_2_d: "Use any file manager (e.g., ZArchiver) to extract the theme folders.",
+        step_3_t: "Apply settings", step_3_d: "Install APK files and select the desired themes in your launcher or system settings.",
+        faq_title: "FAQ", faq_1_q: "Is it safe?", faq_1_a: "Yes, the archive contains only graphic resources and standard applications. No malicious scripts.",
+        faq_2_q: "Will it work on my phone?", faq_2_a: "Yes, it will. The archive contains photos divided into folders: 'widget', 'wallpaper', and in the anime style also 'banner'. Just install the utility, place the widget, tap it and configure: 'create new' or 'import'. Tested on 'Redmi A5' — works perfectly.",
+        faq_3_q: "Where are updates posted?", faq_3_a: "All updates are published in the Releases section of our GitHub repository and on the 'Versions' page.",
+        footer_text: "Made with soul.", badge_text: "Update v1.2 available",
+        qr_title: "📱 Open on Phone", qr_desc: "Point your phone camera to open the site.", qr_btn: "Close",
+        egg_title: "🕵️ The Detective is Dead 2", egg_desc: "You found the secret folder. Something special awaits inside the archive. Look closer...", egg_btn: "Close",
+        dl_title: "📦 Downloading pack...", lock_title: "Restricted Access", lock_desc: "Enter key to access the site", lock_placeholder: "Your key...", lock_btn: "Login", lock_error: "Wrong key! Try again."
+    }
+};
+
+let currentLang = localStorage.getItem('siteLang') || 'ru';
+
+function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+            if (key === 'hero_title_1') {
+                el.innerHTML = translations[lang][key]; 
+            } else {
+                el.innerText = translations[lang][key];
+            }
+        }
+    });
+    document.getElementById('langBtn').innerText = lang === 'ru' ? '🇷🇺' : '🇬🇧';
+    currentLang = lang;
+    localStorage.setItem('siteLang', lang);
+}
+
+function toggleLang() {
+    const newLang = currentLang === 'ru' ? 'en' : 'ru';
+    applyLanguage(newLang);
+}
+
+// ==========================================
+// 2. СВЕТЛАЯ / ТЕМНАЯ ТЕМА
+// ==========================================
+let currentTheme = localStorage.getItem('siteTheme') || 'dark';
+
+function applyTheme(theme) {
+    if (theme === 'light') {
+        document.body.classList.add('light-mode');
+        document.getElementById('themeBtn').innerText = '☀️';
+    } else {
+        document.body.classList.remove('light-mode');
+        document.getElementById('themeBtn').innerText = '🌙';
+    }
+    currentTheme = theme;
+    localStorage.setItem('siteTheme', theme);
+}
+
+function toggleTheme() {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+}
+
+function resetUserPrefs() {
+    localStorage.removeItem('siteLang');
+    localStorage.removeItem('siteTheme');
+    location.reload();
+}
+
+// ==========================================
+// 3. ГЕНЕРАТОР QR-КОДА И ПОДЕЛИТЬСЯ
+// ==========================================
+function showQRCode() {
+    const cleanUrl = window.location.origin + window.location.pathname;
+    const qrImg = document.getElementById('qrImg');
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(cleanUrl)}`;
+    document.getElementById('qrModal').style.display = 'flex';
+}
+
+function shareSite() {
+    const cleanUrl = window.location.origin + window.location.pathname;
+    const shareData = {
+        title: 'Custom Phone Pack | Premium Mods',
+        text: 'Зацени этот крутой пак для кастомизации телефона!',
+        url: cleanUrl
+    };
+
+    // Если браузер поддерживает нативное меню "Поделиться" (обычно телефоны)
+    if (navigator.share) {
+        navigator.share(shareData)
+            .catch((err) => console.log('Ошибка при попытке поделиться:', err));
+    } else {
+        // Если не поддерживает (обычно ПК) - копируем ссылку
+        navigator.clipboard.writeText(cleanUrl);
+        alert("Ссылка на сайт скопирована! Можешь отправить её другу.");
+    }
+}
+
+// ==========================================
+// 4. БЛОКИРОВКА САЙТА И КЛЮЧИ
 // ==========================================
 const correctKey = "custom2026"; 
 let isMaintenance = false; 
@@ -429,7 +609,7 @@ document.getElementById('keyInput').addEventListener('keypress', function (e) {
 });
 
 // ==========================================
-// 2. УПРАВЛЕНИЕ АДМИНКОЙ
+// 5. УПРАВЛЕНИЕ АДМИНКОЙ
 // ==========================================
 const urlParams = new URLSearchParams(window.location.search);
 const adminPass = urlParams.get('admin');
@@ -495,7 +675,6 @@ function toggleMaintenance() {
     }
 }
 
-// --- НОВЫЕ ФУНКЦИИ (Идеи 9 и 10) ---
 function showLikes() {
     let l = localStorage.getItem('packLikes') || "0";
     alert("❤️ На этом устройстве пакет лайкнули " + l + " раз(а).");
@@ -505,7 +684,6 @@ function toggleGhost() {
     document.body.classList.toggle('ghost-mode');
 }
 
-// Экран блокировки
 function applyLockText() {
     const t = document.getElementById('lockTitleInput').value;
     const d = document.getElementById('lockDescInput').value;
@@ -514,7 +692,6 @@ function applyLockText() {
     alert("Текст экрана блокировки обновлен!");
 }
 
-// Баннер
 function showBanner() {
     const t = document.getElementById('promoBannerInput').value;
     if(!t) return alert("Введи текст баннера!");
@@ -527,7 +704,6 @@ function closeBanner() {
     document.body.style.paddingTop = '0';
 }
 
-// Быстрые правки
 function updateDownloadLink() {
     const l = document.getElementById('newZipLink').value;
     if(!l) return alert("Вставь ссылку!");
@@ -554,7 +730,7 @@ function changeAccent(main, hover) {
 }
 
 function exportSettings() {
-    alert("Чтобы сохранить изменения навсегда:\n1. Зайди в код index.html на GitHub.\n2. Найди нужные переменные (текст, ссылки, цвета) и замени их вручную.\n3. Нажми Commit changes.");
+    alert("Чтобы сохранить изменения навсегда:\n1. Зайди в код index.html на GitHub.\n2. Найди нужные переменные и замени их вручную.\n3. Нажми Commit changes.");
 }
 
 function copyAdminLink() {
@@ -568,7 +744,7 @@ function lockSiteForMe() {
 }
 
 // ==========================================
-// 3. ЖИВЫЕ ЧАСЫ
+// 6. ЖИВЫЕ ЧАСЫ
 // ==========================================
 function updateClock() {
     const now = new Date();
@@ -576,9 +752,8 @@ function updateClock() {
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const seconds = String(now.getSeconds()).padStart(2, '0');
     const timeStr = `${hours}:${minutes}:${seconds}`;
-    
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    const dateStr = now.toLocaleDateString('ru-RU', options);
+    const dateStr = now.toLocaleDateString(currentLang === 'ru' ? 'ru-RU' : 'en-US', options);
 
     if(document.getElementById('clockTime')) {
         document.getElementById('clockTime').innerText = timeStr;
@@ -589,20 +764,20 @@ setInterval(updateClock, 1000);
 updateClock();
 
 // ==========================================
-// 4. СЕКРЕТНАЯ ПАСХАЛКА (Клик по логотипу)
+// 7. ПАСХАЛКА
 // ==========================================
 let logoClicks = 0;
 function logoClick(e) {
-    e.preventDefault(); // Не даем странице дернуться
+    e.preventDefault();
     logoClicks++;
     if (logoClicks >= 5) {
         document.getElementById('easterEgg').style.display = 'flex';
-        logoClicks = 0; // Сбрасываем
+        logoClicks = 0;
     }
 }
 
 // ==========================================
-// 5. СИСТЕМА ЛАЙКОВ
+// 8. СИСТЕМА ЛАЙКОВ
 // ==========================================
 let likes = parseInt(localStorage.getItem('packLikes')) || 0;
 let isLiked = localStorage.getItem('isLiked') === 'true';
@@ -611,25 +786,17 @@ function updateLikeUI() {
     const btn = document.getElementById('likeBtn');
     const count = document.getElementById('likeCount');
     const icon = document.getElementById('likeIcon');
-    
     count.innerText = likes;
     if (isLiked) {
-        btn.classList.add('liked');
-        icon.innerText = '❤️';
+        btn.classList.add('liked'); icon.innerText = '❤️';
     } else {
-        btn.classList.remove('liked');
-        icon.innerText = '🤍';
+        btn.classList.remove('liked'); icon.innerText = '🤍';
     }
 }
 
 function toggleLike() {
-    if (isLiked) {
-        likes--;
-        isLiked = false;
-    } else {
-        likes++;
-        isLiked = true;
-    }
+    if (isLiked) { likes--; isLiked = false; } 
+    else { likes++; isLiked = true; }
     localStorage.setItem('packLikes', likes);
     localStorage.setItem('isLiked', isLiked);
     updateLikeUI();
@@ -637,7 +804,7 @@ function toggleLike() {
 updateLikeUI();
 
 // ==========================================
-// 6. ФЕЙКОВАЯ ЗАГРУЗКА
+// 9. ФЕЙКОВАЯ ЗАГРУЗКА
 // ==========================================
 let downloadInterval;
 function startFakeDownload(e) {
@@ -649,89 +816,84 @@ function startFakeDownload(e) {
 
     modal.style.display = 'flex';
     let progress = 0;
-    fill.style.width = '0%';
-    text.innerText = '0%';
+    fill.style.width = '0%'; text.innerText = '0%';
 
     clearInterval(downloadInterval);
     downloadInterval = setInterval(() => {
-        progress += Math.floor(Math.random() * 8) + 2; // Рандомное заполнение
+        progress += Math.floor(Math.random() * 8) + 2;
         if (progress > 100) progress = 100;
-        
-        fill.style.width = progress + '%';
-        text.innerText = progress + '%';
-
+        fill.style.width = progress + '%'; text.innerText = progress + '%';
         if (progress === 100) {
             clearInterval(downloadInterval);
             setTimeout(() => {
                 modal.style.display = 'none';
-                // Триггерим реальное скачивание
                 const tempLink = document.createElement('a');
-                tempLink.href = targetLink;
-                tempLink.download = "";
-                document.body.appendChild(tempLink);
-                tempLink.click();
-                document.body.removeChild(tempLink);
+                tempLink.href = targetLink; tempLink.download = "";
+                document.body.appendChild(tempLink); tempLink.click(); document.body.removeChild(tempLink);
             }, 500);
         }
     }, 150);
 }
 
 // ==========================================
-// 7. ОБЫЧНЫЕ АНИМАЦИИ
+// 10. ОБЫЧНЫЕ АНИМАЦИИ И ЗАПУСК
 // ==========================================
 document.addEventListener('DOMContentLoaded',()=>{
-document.getElementById('year').textContent=new Date().getFullYear();
-const dot=document.getElementById('cursorDot'),outline=document.getElementById('cursorOutline');
-if(window.matchMedia("(pointer: fine)").matches){
-window.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';outline.animate({left:e.clientX+'px',top:e.clientY+'px'},{duration:500,fill:"forwards"})});
-document.querySelectorAll('a,button,.faq-question,.lock-btn,.admin-btn,.color-dot').forEach(l=>{
-l.addEventListener('mouseenter',()=>{dot.style.width='12px';dot.style.height='12px';outline.style.width='60px';outline.style.height='60px';outline.style.borderColor='var(--accent-h)';outline.style.backgroundColor='rgba(137,87,229,.1)'});
-l.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';outline.style.width='40px';outline.style.height='40px';outline.style.borderColor='var(--accent)';outline.style.backgroundColor='transparent'});
-});
-}
-const progress=document.getElementById('scrollProgress'),header=document.getElementById('header');
-window.addEventListener('scroll',()=>{
-const st=window.scrollY,dh=document.documentElement.scrollHeight-window.innerHeight;
-progress.style.width=(st/dh)*100+'%';
-st>50?header.classList.add('scrolled'):header.classList.remove('scrolled');
-});
-const observer=new IntersectionObserver((entries)=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add('visible');
-observer.unobserve(entry.target);
-if(entry.target.classList.contains('stats-container'))startCounters();
-}
-});
-},{threshold:.1,rootMargin:"0px 0px -50px 0px"});
-document.querySelectorAll('.card,.step,.stats-container').forEach(el=>observer.observe(el));
-let countersStarted=false;
-function startCounters(){
-if(countersStarted)return;countersStarted=true;
-document.querySelectorAll('.counter').forEach(counter=>{
-const updateCount=()=>{
-const target=+counter.getAttribute('data-target'),count=+counter.innerText,inc=target/200;
-if(count<target){counter.innerText=Math.ceil(count+inc);setTimeout(updateCount,20)}
-else{counter.innerText=target;if(target!==100)counter.innerText+="+"}
-};
-updateCount();
-});
-}
-document.querySelectorAll('.faq-question').forEach(q=>{
-q.addEventListener('click',()=>{
-const item=q.parentElement;
-document.querySelectorAll('.faq-item').forEach(other=>{if(other!==item)other.classList.remove('active')});
-item.classList.toggle('active');
-});
-});
-document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-anchor.addEventListener('click',function(e){
-e.preventDefault();
-const target=document.querySelector(this.getAttribute('href'));
-if(target)window.scrollTo({top:target.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'});
-});
-});
+    applyTheme(currentTheme);
+    applyLanguage(currentLang);
+
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const dot=document.getElementById('cursorDot'),outline=document.getElementById('cursorOutline');
+    if(window.matchMedia("(pointer: fine)").matches){
+    window.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';outline.animate({left:e.clientX+'px',top:e.clientY+'px'},{duration:500,fill:"forwards"})});
+    document.querySelectorAll('a,button,.faq-question,.lock-btn,.admin-btn,.color-dot,.icon-btn').forEach(l=>{
+    l.addEventListener('mouseenter',()=>{dot.style.width='12px';dot.style.height='12px';outline.style.width='60px';outline.style.height='60px';outline.style.borderColor='var(--accent-h)';outline.style.backgroundColor='rgba(137,87,229,.1)'});
+    l.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';outline.style.width='40px';outline.style.height='40px';outline.style.borderColor='var(--accent)';outline.style.backgroundColor='transparent'});
+    });
+    }
+    const progress=document.getElementById('scrollProgress'),header=document.getElementById('header');
+    window.addEventListener('scroll',()=>{
+    const st=window.scrollY,dh=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(st/dh)*100+'%';
+    st>50?header.classList.add('scrolled'):header.classList.remove('scrolled');
+    });
+    const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+    if(entry.isIntersecting){
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+    if(entry.target.classList.contains('stats-container'))startCounters();
+    }
+    });
+    },{threshold:.1,rootMargin:"0px 0px -50px 0px"});
+    document.querySelectorAll('.card,.step,.stats-container').forEach(el=>observer.observe(el));
+    let countersStarted=false;
+    function startCounters(){
+    if(countersStarted)return;countersStarted=true;
+    document.querySelectorAll('.counter').forEach(counter=>{
+    const updateCount=()=>{
+    const target=+counter.getAttribute('data-target'),count=+counter.innerText,inc=target/200;
+    if(count<target){counter.innerText=Math.ceil(count+inc);setTimeout(updateCount,20)}
+    else{counter.innerText=target;if(target!==100)counter.innerText+="+"}
+    };
+    updateCount();
+    });
+    }
+    document.querySelectorAll('.faq-question').forEach(q=>{
+    q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    document.querySelectorAll('.faq-item').forEach(other=>{if(other!==item)other.classList.remove('active')});
+    item.classList.toggle('active');
+    });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+    anchor.addEventListener('click',function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target)window.scrollTo({top:target.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'});
+    });
+    });
 });
 </script>
 </body>
-    </html>
+                </html>
